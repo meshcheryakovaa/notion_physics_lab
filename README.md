@@ -4,6 +4,10 @@
 
 В репозитории представлены **28 лабораторных установок (№ 04–31)**.
 
+## Онлайн-каталог
+
+[Открыть виртуальный физический практикум](https://meshcheryakovaa.github.io/notion_physics_lab/) — после включения GitHub Pages установки доступны прямо в браузере.
+
 ## Особенности проекта
 
 - Векторная визуализация оборудования средствами SVG.
@@ -75,6 +79,8 @@ git clone https://github.com/meshcheryakovaa/notion_physics_lab.git
 ```text
 notion_physics_lab/
 ├── README.md
+├── index.html
+├── .nojekyll
 └── Лабораторные установки/
     ├── lab04.html
     ├── lab05.html
