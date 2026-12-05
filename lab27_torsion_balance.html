@@ -1,0 +1,206 @@
+<!doctype html>
+<html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Лабораторная работа № 27 — торзионные весы</title>
+<style>
+:root{color-scheme:light;--ink:#24313a;--sub:#586773}*{box-sizing:border-box}body{margin:0;background:#e8edf0;color:var(--ink);font:15px system-ui,-apple-system,Segoe UI,sans-serif}main{max-width:1450px;margin:auto;padding:16px 20px 20px}header{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:12px}h1{font-size:clamp(17px,2.1vw,25px);margin:0;font-weight:650;letter-spacing:-.025em}header small{display:block;color:var(--sub);margin-top:4px}button{font:inherit;color:inherit;background:#f8fafb;border:1px solid #aeb9c1;border-radius:6px;padding:8px 13px;cursor:pointer}button:focus-visible,svg [tabindex]:focus-visible{outline:3px solid #16849b;outline-offset:3px} .bench{background:#dce4e8;border:1px solid #aab8bf;border-radius:12px;overflow:hidden;box-shadow:0 6px 24px #26394418}svg{display:block;width:100%;height:auto;touch-action:none;user-select:none;-webkit-user-select:none}svg text{font-family:system-ui,-apple-system,Segoe UI,sans-serif;pointer-events:none}svg .control{cursor:pointer}svg .drag{cursor:grab}svg .drag:active{cursor:grabbing}svg .control:hover .hot,svg .drag:hover .hot{stroke:#16849b;stroke-width:2.5}svg .label{font-size:12px;fill:#3a4b55;font-weight:550}svg .micro{font-size:10px;fill:#54636a}svg .engrave{font-size:12px;fill:#303a3e;letter-spacing:.13em}svg .number{font-size:13px;font-weight:600;fill:#26343a}svg .btnText{font-size:12px;fill:#283c45;font-weight:650}svg .instrument{font-variant-numeric:tabular-nums} .status{display:flex;align-items:center;gap:12px;min-height:54px;padding:11px 16px;background:#f4f7f8;border-top:1px solid #b7c3ca;font-size:14px}.status::before{content:'';flex:none;width:9px;height:9px;border-radius:50%;background:#68868a}.status[data-kind=ready]::before{background:#24816d}.status[data-kind=warn]::before{background:#be823b}.status span{flex:1}.foot{margin:9px 3px 0;color:var(--sub);font-size:12px} @media(max-width:720px){main{padding:9px}header{align-items:flex-start}header small{font-size:11px}.status{font-size:12px;padding:9px}.bench{overflow-x:auto}svg{min-width:790px}button{padding:6px 9px;font-size:13px}}
+</style></head><body><main>
+<header><div><h1>Лабораторная работа № 27 · Торзионные весы</h1><small>Поверхностное натяжение растворов · 0–500 мг · 20 °C</small></div><button id="reset">Сброс установки</button></header>
+<div class="bench"><svg id="scene" viewBox="0 0 1180 760" role="group" aria-label="Интерактивная лабораторная установка с торзионными весами">
+<defs>
+<linearGradient id="wall" x2="0" y2="1"><stop stop-color="#f0f3f4"/><stop offset="1" stop-color="#c5d0d5"/></linearGradient>
+<linearGradient id="table" x2="0" y2="1"><stop stop-color="#b5a48e"/><stop offset="1" stop-color="#8f7e68"/></linearGradient>
+<linearGradient id="metal" x1="0" x2="1" y1="0" y2="1"><stop stop-color="#4f5c62"/><stop offset=".18" stop-color="#d5dde0"/><stop offset=".38" stop-color="#828f96"/><stop offset=".55" stop-color="#f3f5f4"/><stop offset=".8" stop-color="#606b70"/><stop offset="1" stop-color="#a7b0b3"/></linearGradient>
+<linearGradient id="rod"><stop stop-color="#454f54"/><stop offset=".25" stop-color="#c6d0d3"/><stop offset=".5" stop-color="#f7f8f6"/><stop offset=".78" stop-color="#849096"/><stop offset="1" stop-color="#4e595e"/></linearGradient>
+<linearGradient id="dark" x2="0" y2="1"><stop stop-color="#65727a"/><stop offset=".5" stop-color="#39464d"/><stop offset="1" stop-color="#222e34"/></linearGradient>
+<radialGradient id="dial"><stop stop-color="#fffff8"/><stop offset=".85" stop-color="#f2f0e5"/><stop offset="1" stop-color="#d4d7cc"/></radialGradient>
+<linearGradient id="glass"><stop stop-color="#f6ffff" stop-opacity=".7"/><stop offset=".13" stop-color="#7eb0bd" stop-opacity=".23"/><stop offset=".5" stop-color="#f8ffff" stop-opacity=".09"/><stop offset=".85" stop-color="#c2e0e6" stop-opacity=".35"/><stop offset="1" stop-color="#6e9fae" stop-opacity=".45"/></linearGradient>
+<linearGradient id="plate"><stop stop-color="#a4b3b8"/><stop offset=".25" stop-color="#f4f7f4"/><stop offset=".6" stop-color="#b7c2c3"/><stop offset="1" stop-color="#758b91"/></linearGradient>
+<linearGradient id="paper" x2="0" y2="1"><stop stop-color="#fefdf4"/><stop offset="1" stop-color="#d9d4c3"/></linearGradient>
+<linearGradient id="liquid" x2="0" y2="1"><stop stop-color="#b3dce5" stop-opacity=".68"/><stop offset="1" stop-color="#6aa7ba" stop-opacity=".78"/></linearGradient>
+<radialGradient id="knob"><stop stop-color="#8f9da3"/><stop offset=".65" stop-color="#4a5961"/><stop offset="1" stop-color="#27343b"/></radialGradient>
+<filter id="shadow" x="-35%" y="-35%" width="170%" height="180%"><feDropShadow dx="3" dy="6" stdDeviation="6" flood-color="#27363c" flood-opacity=".28"/></filter>
+<clipPath id="cupClip"><path d="M653 504 L663 647 Q666 659 683 660 H768 Q786 659 789 647 L799 504Z"/></clipPath>
+<pattern id="grain" width="93" height="19" patternUnits="userSpaceOnUse"><path d="M0 5 Q23 1 43 5 T93 5 M0 14 Q40 17 70 13 T93 14" fill="none" stroke="#675642" stroke-opacity=".09"/></pattern>
+</defs>
+<!-- environment -->
+<rect width="1180" height="760" fill="url(#wall)"/><path d="M0 650H1180V760H0Z" fill="url(#table)"/><rect y="650" width="1180" height="110" fill="url(#grain)"/><path d="M0 650H1180" stroke="#839097" stroke-width="2"/>
+<ellipse cx="432" cy="708" rx="250" ry="16" fill="#27353b" opacity=".17"/><ellipse cx="732" cy="691" rx="116" ry="12" fill="#27353b" opacity=".15"/>
+<!-- base and stand -->
+<g id="stand" filter="url(#shadow)"><path d="M300 646 L515 646 L572 680 L572 700 Q569 707 554 708H259Q246 705 246 697V681Z" fill="url(#dark)" stroke="#25343b" stroke-width="1.5"/><path d="M300 646H515L572 681H246Z" fill="url(#metal)" stroke="#78868a"/><rect x="394" y="414" width="26" height="239" rx="8" fill="url(#rod)" stroke="#536269"/><rect x="381" y="631" width="52" height="26" rx="7" fill="url(#dark)" stroke="#34434a"/><rect x="387" y="425" width="40" height="30" rx="6" fill="url(#metal)" stroke="#526169"/>
+<g id="screwL" class="control" tabindex="0" role="button" aria-label="Левый установочный винт"><rect x="275" y="673" width="26" height="32" rx="4" fill="url(#rod)" stroke="#3b484e"/><rect class="hot" x="262" y="674" width="52" height="13" rx="5" fill="url(#dark)" stroke="#33444b"/><path d="M268 677v7m7-7v7m7-7v7m7-7v7m7-7v7m7-7v7" stroke="#a9b5b7" opacity=".65"/></g>
+<g id="screwR" class="control" tabindex="0" role="button" aria-label="Правый установочный винт"><rect x="518" y="673" width="26" height="32" rx="4" fill="url(#rod)" stroke="#3b484e"/><rect class="hot" x="505" y="674" width="52" height="13" rx="5" fill="url(#dark)" stroke="#33444b"/><path d="M511 677v7m7-7v7m7-7v7m7-7v7m7-7v7m7-7v7" stroke="#a9b5b7" opacity=".65"/></g>
+<g><rect x="355" y="669" width="105" height="20" rx="9" fill="#344b4d" stroke="#d4ded7" stroke-width="2"/><rect x="361" y="673" width="93" height="12" rx="6" fill="#a5c1a0"/><ellipse id="bubble" cx="407" cy="679" rx="13" ry="5" fill="#f3f8dc" stroke="#6b8a64"/><path d="M392 670v18m30-18v18" stroke="#40574e" opacity=".8"/></g></g>
+<text x="407" y="729" class="label" text-anchor="middle">1 · уровень / 2 · установочные винты</text>
+<!-- housing -->
+<g filter="url(#shadow)"><rect x="574" y="147" width="204" height="282" rx="14" fill="url(#dark)" stroke="#26353b" stroke-width="2"/><rect x="594" y="165" width="165" height="247" rx="8" fill="#697b83" stroke="#a0aeb3"/><rect x="610" y="181" width="133" height="216" rx="5" fill="#b9c9ce" stroke="#53676f"/><rect x="621" y="192" width="111" height="194" rx="4" fill="#dae4e5" stroke="#82959c"/><circle cx="407" cy="258" r="205" fill="url(#dark)" stroke="#1f2c32" stroke-width="3"/><circle cx="407" cy="258" r="196" fill="url(#metal)" stroke="#aab4b7"/><circle cx="407" cy="258" r="185" fill="url(#dial)" stroke="#4f5c62" stroke-width="2"/></g>
+<!-- weighing chamber -->
+<g id="arm" transform="rotate(0 643 260)"><path d="M554 260H727" stroke="#34464c" stroke-width="7" stroke-linecap="round"/><path d="M554 258H727" stroke="#bfcdd0" stroke-width="2"/><circle cx="643" cy="260" r="6" fill="url(#metal)" stroke="#45565d"/><path d="M725 260V288q0 11-8 9q-7-2-2-8" fill="none" stroke="#465b62" stroke-width="2.5"/></g>
+<g id="cover" class="control" tabindex="0" role="button" aria-label="Открыть или закрыть крышку весов">
+<g id="coverDoor"><rect class="hot" x="611" y="183" width="135" height="211" rx="7" fill="url(#glass)" stroke="#607983" stroke-width="3"/><path d="M619 190v195M625 191v195" stroke="#fff" opacity=".45"/><rect x="730" y="268" width="10" height="34" rx="4" fill="url(#metal)" stroke="#65757c"/><path d="M609 218h-10m10 130h-10" stroke="#586b72" stroke-width="5"/></g>
+<rect id="coverHit" x="611" y="183" width="135" height="211" rx="7" fill="transparent"/><title>7 · Крышка: нажать для открытия или закрытия</title></g>
+<text x="674" y="448" class="label" text-anchor="middle">7 · крышка</text><text x="674" y="242" class="micro" text-anchor="middle">8 · коромысло</text><text x="690" y="313" class="micro" text-anchor="middle">9 · крючок</text>
+<!-- dial markings -->
+<g id="ticks"></g>
+<text x="407" y="170" text-anchor="middle" class="engrave">ТОРЗИОННЫЕ ВЕСЫ</text>
+<text x="407" y="190" text-anchor="middle" class="micro">0 — 500 мг</text>
+<text x="407" y="342" text-anchor="middle" class="engrave">мг</text>
+<path d="M365 378Q407 394 449 378" fill="none" stroke="#65747a" stroke-width="1"/>
+<path d="M367 378l3-7m8 10l2-7m9 10l1-8m9 9v-8m8 9v-13m8 12v-8m9 7l-1-8m9 5l-2-7m9 4l-3-7" stroke="#53646a" fill="none"/>
+<g id="equilibrium"><path d="M407 258L407 389" stroke="#27586a" stroke-width="2.2"/><path d="M402 382L407 393L412 382Z" fill="#27586a"/></g>
+<text x="407" y="410" class="micro" text-anchor="middle">4 · указатель равновесия</text>
+<g id="lever" class="drag" tabindex="0" role="slider" aria-label="Измерительный рычаг" aria-valuemin="0" aria-valuemax="500" aria-valuenow="0">
+<g id="leverRot"><path d="M407 278V91" stroke="#49362c" stroke-width="4" stroke-linecap="round"/><path d="M403 258L407 87L411 258Z" fill="#9e4735" stroke="#6d3329" stroke-width=".7"/><path d="M407 92V48" stroke="#35474e" stroke-width="8" stroke-linecap="round"/><rect class="hot" x="396" y="35" width="22" height="37" rx="8" fill="url(#knob)" stroke="#27383f" stroke-width="1.4"/><path d="M401 43v20m5-20v20m5-20v20" stroke="#a4b1b5" opacity=".6"/><path d="M407 43V259" stroke="transparent" stroke-width="38"/></g><title>6 · Поворачивайте рычаг по шкале. Стрелка 5 показывает массу в мг.</title></g>
+<circle cx="407" cy="258" r="20" fill="url(#metal)" stroke="#35474c" stroke-width="2"/><circle cx="407" cy="258" r="12" fill="url(#knob)" stroke="#b2bfc1"/><path d="M399 258h16" stroke="#c7d1d1" stroke-width="2"/>
+<path d="M264 142Q340 70 448 85" fill="none" stroke="#fff" stroke-width="3" opacity=".33"/>
+<!-- arrestor and corrector -->
+<g id="arrest" class="control" role="button" tabindex="0" aria-label="Арретир"><circle cx="243" cy="411" r="18" fill="url(#metal)" stroke="#41545a"/><g id="arrestRot"><path d="M243 411l-23 42" stroke="#26383f" stroke-width="9" stroke-linecap="round"/><rect class="hot" x="211" y="441" width="17" height="26" rx="6" transform="rotate(29 220 453)" fill="url(#knob)" stroke="#33464d"/></g><title>3 · Арретир: освободить или закрепить коромысло</title></g>
+<text x="211" y="482" class="label" text-anchor="middle">3 · арретир</text>
+<text id="arrestLabel" x="211" y="498" class="micro" text-anchor="middle">закрыт</text>
+<g id="corrector" class="drag" tabindex="0" role="slider" aria-label="Корректор нуля" aria-valuemin="-25" aria-valuemax="25" aria-valuenow="0"><path d="M551 418l20 22" stroke="#40535a" stroke-width="10"/><circle class="hot" cx="574" cy="444" r="19" fill="url(#knob)" stroke="#33464d" stroke-width="2"/><g id="correctorRot"><path d="M574 428v7m16 9h-7m-9 16v-7m-16-9h7" stroke="#a3b3b7" stroke-width="2"/><path d="M574 444l8-10" stroke="#e1e8e8" stroke-width="2.5"/></g><title>10 · Корректор нуля: перетаскивайте влево/вправо</title></g>
+<text x="577" y="478" text-anchor="middle" class="label">10 · корректор</text>
+<!-- suspended plate -->
+<g id="plateAssembly" visibility="hidden"><line id="suspension" x1="725" y1="288" x2="725" y2="531" stroke="#53656d" stroke-width="1.15"/><path d="M725 522q-7 0-7 8v5" fill="none" stroke="#53656d" stroke-width="1.4"/><path d="M689 535L755 535L759 539V560H691Z" fill="url(#plate)" stroke="#6d8188" stroke-width="1.2"/><path d="M691 539H757M695 541v15" stroke="#f8ffff" opacity=".9"/><path d="M692 560H758" stroke="#627c86" stroke-width="1.2"/><path id="drop" d="M720 560Q720 563 724 568Q730 563 729 560Z" fill="#77b5c5" stroke="#5896a7" stroke-width=".6" visibility="hidden"/></g>
+<!-- beaker -->
+<g id="activeCup" visibility="hidden"><rect x="640" y="666" width="172" height="16" rx="5" fill="url(#dark)" stroke="#53636b"/><ellipse cx="726" cy="666" rx="83" ry="7" fill="#a6b1b5" stroke="#6d7f85"/>
+<g id="fillArea" class="drag" tabindex="0" role="slider" aria-label="Уровень жидкости в стакане" aria-valuemin="0" aria-valuemax="100" aria-valuenow="35">
+<path d="M653 504L663 647Q666 659 683 660H768Q786 659 789 647L799 504" fill="url(#glass)" stroke="#70919e" stroke-width="2.2"/>
+<g clip-path="url(#cupClip)"><rect id="fluid" x="649" y="618" width="153" height="45" fill="url(#liquid)"/><path id="surface" d="M650 618H802" fill="none" stroke="#588e9f" stroke-width="1.8"/><path id="meniscus" d="" fill="url(#liquid)" stroke="#588e9f" stroke-width="1.4"/><path d="M668 513L678 649M784 513L775 649" stroke="#fff" opacity=".65" stroke-width="4"/></g>
+<path d="M651 504Q725 493 800 504Q725 515 651 504Z" fill="none" stroke="#83a6b0" stroke-width="2"/><path d="M780 533h-14m13 15h-9m8 15h-14m13 15h-9m8 15h-14m13 15h-9m8 15h-14" stroke="#7696a1"/>
+<rect x="650" y="505" width="151" height="151" fill="transparent"/><title>Перетаскивайте жидкость вверх или вниз, чтобы изменить её уровень</title></g>
+<g id="removeCup" class="control" tabindex="0" role="button" aria-label="Убрать стакан"><rect class="hot" x="664" y="686" width="124" height="27" rx="5" fill="#e1e6e5" stroke="#7b8e94"/><text x="726" y="704" class="btnText" text-anchor="middle">Убрать стакан</text></g>
+<text id="cupLabel" x="726" y="641" class="label" text-anchor="middle">H₂O</text>
+<g id="fillUp" class="control" tabindex="0" role="button" aria-label="Добавить жидкость"><circle class="hot" cx="818" cy="551" r="14" fill="#e8f0f1" stroke="#8aa0a8"/><path d="M811 551h14m-7-7v14" stroke="#345965" stroke-width="2"/></g>
+<g id="fillDown" class="control" tabindex="0" role="button" aria-label="Уменьшить уровень жидкости"><circle class="hot" cx="818" cy="586" r="14" fill="#e8f0f1" stroke="#8aa0a8"/><path d="M811 586h14" stroke="#345965" stroke-width="2"/></g>
+</g>
+<g id="emptyPosition"><path d="M644 662H808" stroke="#61757e" stroke-dasharray="6 5"/><text x="726" y="684" text-anchor="middle" class="micro">место для стакана</text></g>
+<!-- supply rack -->
+<g><rect x="872" y="93" width="279" height="336" rx="10" fill="#e5eaeb" stroke="#a2b1b6"/><path d="M883 267H1140M883 410H1140" stroke="#617781" stroke-width="7" stroke-linecap="round"/><path d="M883 264H1140M883 407H1140" stroke="#e5eeee" stroke-width="2"/><text x="891" y="120" class="engrave">РАСТВОРЫ</text><text x="891" y="139" class="micro">Модельный ПАВ · C, г/л</text><g id="samples"></g></g>
+<!-- accessories -->
+<g id="plateTray" class="control" tabindex="0" role="button" aria-label="Подвесить или снять пластинку"><rect x="879" y="472" width="131" height="106" rx="7" fill="url(#metal)" stroke="#778b91"/><rect class="hot" x="887" y="480" width="115" height="90" rx="5" fill="#c6d1d1" stroke="#8c9da1"/><g id="loosePlate"><path d="M923 516q0-12 8-12t8 12" fill="none" stroke="#637982" stroke-width="1.5"/><path d="M909 517h71v30h-71z" fill="url(#plate)" stroke="#71878e"/><path d="M913 521h63" stroke="#fff"/></g><text x="944" y="595" class="label" text-anchor="middle">Пластинка</text><title>Открыть крышку, затем нажать на пластинку для подвеса или снятия</title></g>
+<g id="paper" class="control" tabindex="0" role="button" aria-label="Высушить пластинку фильтровальной бумагой"><path d="M1034 486L1128 476L1141 554L1045 568Z" fill="#c6c3b4" stroke="#a5a293"/><path class="hot" d="M1032 480L1126 471L1138 548L1042 561Z" fill="url(#paper)" stroke="#a9a697"/><path d="M1041 489l80-8m-79 13l81-8m-79 13l81-8" stroke="#c4c0af" opacity=".35"/><text x="1085" y="595" class="label" text-anchor="middle">Фильтровальная</text><text x="1085" y="610" class="label" text-anchor="middle">бумага</text><title>Нажмите после удаления стакана, чтобы высушить пластинку</title></g>
+<!-- compact instrument readout -->
+<g transform="translate(8 69)"><rect width="170" height="187" rx="8" fill="#e8edeb" stroke="#9eafb2"/><text x="12" y="22" class="micro">ОТСЧЁТ ШКАЛЫ</text><rect x="11" y="33" width="148" height="49" rx="4" fill="#283d40" stroke="#72898b"/><text id="digital" x="147" y="66" text-anchor="end" fill="#d2e8cc" font-size="29" class="instrument" font-family="monospace">0 мг</text><text x="12" y="104" class="micro">ПОСЛЕДНИЙ ОТРЫВ</text><text id="peak" x="12" y="127" font-size="20" fill="#344c54" font-weight="650">—</text><path d="M12 138H158" stroke="#bac8c9"/><text id="wetLabel" x="12" y="157" class="micro">Пластинка снята</text><text id="balanceLabel" x="12" y="175" class="micro">Коромысло закреплено</text></g>
+<g id="fineMinus" class="control" role="button" tabindex="0" aria-label="Уменьшить отсчёт на 1 мг" transform="translate(8 270)"><rect class="hot" width="78" height="35" rx="6" fill="#f0f4f3" stroke="#94a7ac"/><text x="39" y="22" text-anchor="middle" class="btnText">−1 мг</text></g>
+<g id="finePlus" class="control" role="button" tabindex="0" aria-label="Увеличить отсчёт на 1 мг" transform="translate(91 270)"><rect class="hot" width="78" height="35" rx="6" fill="#f0f4f3" stroke="#94a7ac"/><text x="39" y="22" text-anchor="middle" class="btnText">+1 мг</text></g>
+<g id="zeroMinus" class="control" role="button" tabindex="0" aria-label="Корректор минус" transform="translate(504 491)"><rect class="hot" width="64" height="28" rx="5" fill="#e9eeee" stroke="#9aabb0"/><text x="32" y="18" text-anchor="middle" class="btnText">−</text></g>
+<g id="zeroPlus" class="control" role="button" tabindex="0" aria-label="Корректор плюс" transform="translate(578 491)"><rect class="hot" width="64" height="28" rx="5" fill="#e9eeee" stroke="#9aabb0"/><text x="32" y="18" text-anchor="middle" class="btnText">+</text></g>
+<text x="407" y="31" text-anchor="middle" class="label">5 · стрелка отсчёта / 6 · измерительный рычаг</text>
+</svg><div class="status" id="status" role="status" aria-live="polite"><span></span></div></div>
+<p class="foot">Управление: перетаскивайте рычаг и уровень жидкости; нажимайте на винты, арретир, крышку и принадлежности. Стрелки клавиатуры — точная регулировка выбранного органа управления. Отсчёт и фиксация момента отрыва — вспомогательная индикация симулятора.</p>
+</main><script>
+"use strict";
+// 1. PHYSICS. Values absent from the source are explicitly model parameters.
+// The source's mg scale is interpreted as milligram mass-equivalent (mgf).
+// A fully wetting plate is assumed; the quasi-static capillary load rises from
+// zero to sigma*perimeter, then the contact ruptures. Buoyancy is neglected
+// because the modeled lower edge only touches the interface.
+// This is an illustrative, not calibrated, Szyszkowski solution isotherm.
+const Physics=Object.freeze({
+ g:9.80665, perimeter:0.032, dry:65, sigmaWater:72.75,
+ samples:[0,0.1,0.25,0.5,1,2],
+ sigma(c){return this.sigmaWater-11.5*Math.log1p(8*c)}, // mN/m
+ capillary(c){return this.sigma(c)*1e-3*this.perimeter/this.g*1e6}, // mg-equivalent
+ retained(c){return Math.max(1.5,4.2*(this.sigma(c)/this.sigmaWater)+ (Math.random()-.5)*1.0)},
+ round(x){return Math.round(x)},
+ clamp(x,a,b){return Math.max(a,Math.min(b,x))}
+});
+// 2. STATE
+function initial(){return {tilt:3,arrest:true,offset:8,dial:0,open:false,plate:false,wet:0,cup:null,fill:35,contact:false,peak:null,peakC:null,notice:'',snapped:false}}
+let s=initial();
+const $=id=>document.getElementById(id), svg=$('scene'), NS='http://www.w3.org/2000/svg';
+const cl=Physics.clamp;
+const labelC=c=>c===0?'H₂O':String(c).replace('.',',')+' г/л';
+function mass(){return s.plate?Physics.dry+s.wet:0}
+function trueDial(){return s.dial-s.offset-s.tilt*1.5}
+function balanced(){return Math.abs(mass()-trueDial())<=.75&&!s.arrest}
+function surfaceY(){return 650-s.fill*.9}
+function imbalance(){if(s.arrest)return 0;if(s.contact&&trueDial()>=mass())return 0;return mass()-trueDial()}
+function plateShift(){if(s.contact)return -cl((trueDial()-mass())/Physics.capillary(s.cup),0,1)*9;return cl(imbalance()*.22,-16,16)}
+// 3. MEASUREMENT: threshold evaluated continuously even if lever is dragged
+// rapidly across it. A rounded reading is retained as a virtual peak marker.
+function updateContact(){
+ if(s.cup===null||!s.plate||s.arrest){s.contact=false;return}
+ if(s.contact){if(surfaceY()>561||trueDial()<mass()-8){s.contact=false;s.snapped=false;return}
+  const threshold=mass()+Physics.capillary(s.cup)+s.offset+s.tilt*1.5;
+  if(s.dial>=Math.ceil(threshold)){s.peak=Math.ceil(threshold);s.peakC=s.cup;s.contact=false;s.snapped=true;s.notice='Отрыв произошёл. Зафиксирован отсчёт '+s.peak+' мг.';return}
+ }
+ else if(surfaceY()<=560.05&&Math.abs(trueDial()-mass())<=1&&!s.snapped){
+  s.wet=Physics.retained(s.cup);s.contact=true;s.notice='Пластинка коснулась жидкости.';
+ }
+ if(s.snapped&&(surfaceY()>561||trueDial()<=mass()+1)){s.snapped=false;}
+}
+function setDial(v){if(s.arrest){message('Сначала освободите коромысло арретиром.');return}const old=s.dial, next=cl(Math.round(v),0,500);s.notice=''; 
+ // A fast sweep through a contact threshold still records the correct first crossing.
+ if(!s.contact&&s.snapped&&next<=mass()+s.offset+s.tilt*1.5+1)s.snapped=false;
+ s.dial=next;updateContact();render();
+}
+function message(t){s.notice=t;render()}
+function action(fn){s.notice='';fn();updateContact();render()}
+function canAdjust(){if(s.arrest){message('Освободите коромысло арретиром.');return false}if(s.plate||s.dial!==0){message('Корректор используют без пластинки, при нулевом отсчёте.');return false}return true}
+function correct(v){if(canAdjust())action(()=>s.offset=cl(v,-25,25))}
+function fill(v){if(s.cup===null)return; if(s.arrest){message('Освободите коромысло перед контактом с жидкостью.');return}if(!s.plate){message('Сначала подвесьте пластинку.');return}if(!s.contact&&v>=100&&!balanced()&&!s.snapped){message('Перед контактом уравновесьте пластинку.');return}action(()=>s.fill=cl(v,0,100))}
+function selectSample(c){action(()=>{if(s.cup!==null){s.notice='Сначала уберите установленный стакан.';return}if(s.wet>0){s.notice='Перед новым раствором высушите пластинку фильтровальной бумагой.';return}if(!s.plate){s.notice='Сначала подвесьте пластинку.';return}s.cup=c;s.fill=35;s.snapped=false})}
+function removeSample(){action(()=>{if(s.contact){s.notice='Сначала выполните отрыв пластинки либо понизьте уровень жидкости.';return}s.cup=null;s.snapped=false;s.fill=35})}
+function hang(){action(()=>{if(!s.open){s.notice='Сначала откройте крышку весов.';return}if(!s.plate&&(s.tilt!==0||s.offset!==0||s.dial!==0)){s.notice='Перед подвешиванием установите уровень и нуль весов.';return}if(s.contact||s.cup!==null){s.notice='Перед снятием пластинки уберите стакан.';return}if(s.arrest){s.notice='Сначала освободите коромысло.';return}s.plate=!s.plate;s.wet=0})}
+function dry(){action(()=>{if(!s.plate){s.notice='Пластинка не подвешена.';return}if(s.cup!==null){s.notice='Сначала уберите стакан.';return}if(s.wet===0){s.notice='Пластинка уже сухая.';return}s.wet=0;s.notice='Пластинка высушена.'})}
+// 4. SVG CONSTRUCTION
+function elem(tag,attrs,parent){const n=document.createElementNS(NS,tag);for(const [k,v] of Object.entries(attrs))n.setAttribute(k,v);if(parent)parent.append(n);return n}
+function txt(parent,x,y,t,attrs={}){const n=elem('text',{x,y,...attrs},parent);n.textContent=t;return n}
+function angle(m){return -125+250*m/500}
+function polar(r,a){const rad=a*Math.PI/180;return [407+r*Math.sin(rad),258-r*Math.cos(rad)]}
+for(let m=0;m<=500;m+=1){const major=m%50===0,mid=m%10===0, minor=m%5===0;const [x1,y1]=polar(177,angle(m)),[x2,y2]=polar(major?157:mid?164:minor?168:173,angle(m));elem('line',{x1,y1,x2,y2,stroke:major?'#26363a':mid?'#405055':'#718084','stroke-width':major?1.9:mid?1.15:minor?.85:.48},$('ticks'));if(major){const [x,y]=polar(143,angle(m));txt($('ticks'),x,y+4,String(m),{'text-anchor':'middle',class:'number'})}}
+Physics.samples.forEach((c,i)=>{const x=898+(i%3)*86,y=161+Math.floor(i/3)*143;const g=elem('g',{transform:`translate(${x} ${y})`,class:'control',tabindex:0,role:'button','aria-label':c===0?'Стакан с дистиллированной водой':'Раствор '+labelC(c),id:'sample'+i},$('samples'));elem('path',{d:'M5 6L10 70Q12 78 22 78H52Q62 78 64 70L69 6',fill:'url(#glass)',stroke:'#7699a4','stroke-width':1.5,class:'hot'},g);elem('path',{d:'M8 32H66L62 70Q60 75 52 75H22Q14 75 12 70Z',fill:'url(#liquid)',stroke:'#86b3bf','stroke-width':.8},g);elem('ellipse',{cx:37,cy:6,rx:32,ry:5,fill:'none',stroke:'#9ab9c1','stroke-width':1.5},g);elem('path',{d:'M16 12L19 69M57 15L54 68',stroke:'#fff','stroke-width':2,opacity:.65},g);txt(g,37,96,labelC(c),{'text-anchor':'middle',class:'label'});bind(g,()=>selectSample(c))});
+// 5. RENDER
+function vis(id,on){$(id).setAttribute('visibility',on?'visible':'hidden')}
+function text(id,v){$(id).textContent=v}
+function render(){
+ $('bubble').setAttribute('cx',407+s.tilt*7);
+ $('arrestRot').setAttribute('transform',`rotate(${s.arrest?0:-65} 243 411)`);
+ text('arrestLabel',s.arrest?'закрыт':'освобождён');
+ $('arrest').setAttribute('aria-pressed',String(!s.arrest));
+ $('coverDoor').setAttribute('transform',s.open?'translate(744 0) scale(.24 1) translate(-611 0)':'');
+ $('coverHit').setAttribute('x',s.open?744:611);$('coverHit').setAttribute('width',s.open?34:135);
+ $('cover').setAttribute('aria-pressed',String(s.open));
+ $('correctorRot').setAttribute('transform',`rotate(${s.offset*10} 574 444)`);
+ $('corrector').setAttribute('aria-valuenow',s.offset);
+ $('leverRot').setAttribute('transform',`rotate(${angle(s.dial)} 407 258)`);
+ $('lever').setAttribute('aria-valuenow',s.dial);
+ const err=imbalance(), shift=plateShift();
+ $('equilibrium').setAttribute('transform',`rotate(${cl(err*.75,-25,25)} 407 258)`);
+ $('arm').setAttribute('transform',`rotate(${cl(shift*.08,-2,2)} 643 260)`);
+ vis('plateAssembly',s.plate);vis('loosePlate',!s.plate);
+ $('plateAssembly').setAttribute('transform',`translate(0 ${shift})`);$('suspension').setAttribute('y1',288-shift*.88);
+ vis('drop',s.wet>0&&!s.contact);
+ vis('activeCup',s.cup!==null);vis('emptyPosition',s.cup===null);
+ if(s.cup!==null){const y=surfaceY();$('fluid').setAttribute('y',y);$('fluid').setAttribute('height',663-y);$('surface').setAttribute('d',`M650 ${y}H802`);$('meniscus').setAttribute('d',s.contact?`M675 ${y} Q691 ${y} 692 ${560+shift}H758Q759 ${y} 775 ${y}Z`:'');text('cupLabel',labelC(s.cup));$('fillArea').setAttribute('aria-valuenow',s.fill)}
+ Physics.samples.forEach((c,i)=>{$('sample'+i).setAttribute('opacity',s.cup===c?.28:1);$('sample'+i).setAttribute('aria-pressed',String(s.cup===c))});
+ text('digital',s.dial+' мг');text('peak',s.peak===null?'—':s.peak+' мг · '+(s.peakC===0?'H₂O':String(s.peakC).replace('.',',')));
+ text('wetLabel',!s.plate?'Пластинка снята':s.contact?'Контакт с жидкостью':s.wet>0?'Мокрая пластинка':'Сухая пластинка');
+ text('balanceLabel',s.arrest?'Коромысло закреплено':s.contact?'Натяжение мениска':balanced()?'Равновесие':err>0?'Нагрузка больше отсчёта':'Отсчёт больше нагрузки');
+ let hint,kind='';if(s.tilt!==0){hint='Установите пузырёк уровня между рисками: нажимайте левый или правый установочный винт.'}
+ else if(s.arrest){hint='Освободите коромысло арретиром (3).'}
+ else if(!s.plate&&!balanced()){hint='При отсчёте 0 мг совместите указатель равновесия с центральной риской корректором (10).'}
+ else if(!s.plate){hint=s.open?'Нажмите на пластинку в лотке для подвешивания на крючок.':'Откройте крышку (7), чтобы подвесить пластинку.'}
+ else if(s.contact){hint='Медленно увеличивайте отсчёт рычагом до отрыва пластинки.';kind='ready'}
+ else if(s.cup!==null&&s.snapped){hint='Отрыв: '+s.peak+' мг. Уберите стакан и уравновесьте мокрую пластинку или повторите контакт.';kind='ready'}
+ else if(!balanced()){hint='Поворачивайте рычаг (6), пока указатель (4) не совпадёт с центральной риской.'}
+ else if(s.cup!==null){hint='Поднимите уровень жидкости в стакане до касания пластинки.';kind='ready'}
+ else if(s.wet>0){hint='Равновесие мокрой пластинки: '+s.dial+' мг. Считайте показание, затем высушите пластинку.';kind='ready'}
+ else{hint='Равновесие. Выберите стакан с водой или раствором.';kind='ready'}
+ $('status').dataset.kind=kind;$('status').querySelector('span').textContent=s.notice?s.notice+' '+hint:hint;
+}
+// 6. INPUT
+function bind(el,fn){el.addEventListener('click',fn);el.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();fn()}})}
+function button(id,fn){bind($(id),fn)}
+function level(step){if(s.plate||s.cup!==null){message('Уровень регулируют до подвешивания пластинки.');return}action(()=>s.tilt=cl(s.tilt+step,-5,5))}button('screwL',()=>level(-1));button('screwR',()=>level(1));
+button('arrest',()=>action(()=>{if(s.contact){s.notice='Нельзя закрепить коромысло при контакте с жидкостью.';return}s.arrest=!s.arrest}));
+button('cover',()=>action(()=>s.open=!s.open));button('plateTray',hang);button('paper',dry);button('removeCup',removeSample);
+button('fineMinus',()=>setDial(s.dial-1));button('finePlus',()=>setDial(s.dial+1));button('zeroMinus',()=>correct(s.offset-1));button('zeroPlus',()=>correct(s.offset+1));button('fillUp',()=>fill(s.fill+5));button('fillDown',()=>fill(s.fill-5));
+function point(e){const p=svg.createSVGPoint();p.x=e.clientX;p.y=e.clientY;return p.matrixTransform(svg.getScreenCTM().inverse())}
+function drag(id,begin,move,keys){const el=$(id);let d=null;el.addEventListener('pointerdown',e=>{if(e.button!==0)return;e.preventDefault();const p=point(e);d=begin(p);if(d!==null)el.setPointerCapture(e.pointerId)});el.addEventListener('pointermove',e=>{if(d!==null)move(point(e),d)});for(const ev of ['pointerup','pointercancel','lostpointercapture'])el.addEventListener(ev,()=>d=null);el.addEventListener('keydown',e=>{const sign=e.key==='ArrowRight'||e.key==='ArrowUp'?1:e.key==='ArrowLeft'||e.key==='ArrowDown'?-1:0;if(sign){e.preventDefault();keys(sign,e.shiftKey)}});el.addEventListener('wheel',e=>{e.preventDefault();keys(e.deltaY<0?1:-1,e.shiftKey)},{passive:false})}
+drag('lever',p=>s.arrest?(message('Сначала освободите коромысло.'),null):({a:Math.atan2(p.x-407,258-p.y)*180/Math.PI,v:s.dial}), (p,d)=>{let a=Math.atan2(p.x-407,258-p.y)*180/Math.PI,delta=a-d.a; if(delta>180)delta-=360;if(delta<-180)delta+=360;d.v=cl(d.v+delta*2,0,500);d.a=a;setDial(d.v)},(sign,fast)=>setDial(s.dial+sign*(fast?10:1)));
+drag('corrector',p=>canAdjust()?{x:p.x,v:s.offset}:null,(p,d)=>correct(d.v+Math.round((p.x-d.x)/5)),(sign)=>correct(s.offset+sign));
+drag('fillArea',p=>({y:p.y,v:s.fill}),(p,d)=>fill(d.v+Math.round((d.y-p.y)/.9)),(sign,fast)=>fill(s.fill+sign*(fast?10:1)));
+// 7. INITIALIZATION
+$('reset').addEventListener('click',()=>{s=initial();render()});render();
+</script></body></html>
