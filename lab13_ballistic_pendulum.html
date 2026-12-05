@@ -1,0 +1,117 @@
+<!doctype html>
+<html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Лабораторная работа № 13 — Неупругий удар</title>
+<style>
+:root{color-scheme:light;--ink:#24353b;--muted:#586970;--accent:#116b70}*{box-sizing:border-box}body{margin:0;background:#e6ebec;color:var(--ink);font:15px system-ui,-apple-system,sans-serif}main{max-width:1450px;margin:auto;padding:16px 20px 20px}header{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:0 0 12px}h1{font-size:clamp(17px,2.1vw,25px);font-weight:650;margin:0}header small{display:block;color:var(--muted);font-size:12px;letter-spacing:.04em;margin-bottom:4px}button{font:inherit;color:inherit;background:#f8faf9;border:1px solid #aebbbc;border-radius:6px;padding:8px 13px;cursor:pointer}button:focus-visible,svg [tabindex]:focus-visible{outline:3px solid #138b91;outline-offset:3px}.stage{background:#f8faf9;border:1px solid #bbc6c8;border-radius:12px;overflow:auto;box-shadow:0 5px 22px #24353b12}svg{display:block;width:100%;height:auto;min-width:800px;max-height:calc(100vh - 135px);min-height:480px;user-select:none;-webkit-user-select:none}svg text{font-family:system-ui,sans-serif;fill:#34434a}svg .engrave{font-size:13px;font-weight:650;letter-spacing:1.1px}svg .small{font-size:13px}svg .micro{font-size:11px}svg .lcd{font-family:ui-monospace,Consolas,monospace;font-weight:600;fill:#253d36;font-variant-numeric:tabular-nums}svg .control{cursor:pointer;touch-action:manipulation}svg .control:hover .key{stroke:#16888d;stroke-width:2.5}svg .control[aria-disabled=true]{cursor:not-allowed;opacity:.5}#bob{cursor:grab;touch-action:none}#bob.dragging{cursor:grabbing}.foot{display:flex;align-items:center;gap:12px;padding:11px 14px;background:#fff;border-top:1px solid #d5dddd;font-size:13px;min-height:44px}.dot{width:9px;height:9px;border-radius:100%;background:#167a76;flex-shrink:0}.foot span:last-child{color:#46565d} @media(max-width:700px){main{padding:9px}svg{max-height:none;min-height:0}header{align-items:flex-start}header button{font-size:12px}.foot{align-items:flex-start}}
+</style></head><body><main><header><div><small>ФИЗИЧЕСКИЙ ПРАКТИКУМ · РАБОТА № 13</small><h1>Неупругий удар — баллистический маятник</h1></div><button id="reset">Сброс установки</button></header>
+<div class="stage"><svg id="apparatus" viewBox="0 0 1200 760" xmlns="http://www.w3.org/2000/svg" aria-label="Интерактивная лабораторная установка с баллистическим маятником, весами и секундомером">
+<defs>
+<linearGradient id="wall" x2="0" y2="1"><stop stop-color="#f9fbfa"/><stop offset="1" stop-color="#e4e9e9"/></linearGradient>
+<linearGradient id="steel" x1="0" y1="0" x2="1" y2="0"><stop stop-color="#6c7d82"/><stop offset=".22" stop-color="#e8eeee"/><stop offset=".48" stop-color="#b5c2c5"/><stop offset=".72" stop-color="#f3f5f4"/><stop offset="1" stop-color="#74868a"/></linearGradient>
+<linearGradient id="cylinder" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#63787d"/><stop offset=".19" stop-color="#e6eded"/><stop offset=".4" stop-color="#a9b9bd"/><stop offset=".72" stop-color="#748a90"/><stop offset="1" stop-color="#435b61"/></linearGradient>
+<linearGradient id="dark" x2="0" y2="1"><stop stop-color="#647176"/><stop offset=".5" stop-color="#38494f"/><stop offset="1" stop-color="#253339"/></linearGradient>
+<linearGradient id="wood" x2="0" y2="1"><stop stop-color="#d4b28b"/><stop offset=".15" stop-color="#b28c65"/><stop offset="1" stop-color="#8d6949"/></linearGradient>
+<linearGradient id="plastic" x2="0" y2="1"><stop stop-color="#f3f5f4"/><stop offset="1" stop-color="#aab7b8"/></linearGradient>
+<linearGradient id="lcd" x2="0" y2="1"><stop stop-color="#a3b6a1"/><stop offset="1" stop-color="#d0dac3"/></linearGradient>
+<pattern id="grain" width="155" height="18" patternUnits="userSpaceOnUse"><path d="M0 5 Q42 1 77 5 T155 5 M-12 14 Q40 10 88 14 T165 14" fill="none" stroke="#5d402c" stroke-opacity=".12"/></pattern>
+<filter id="shadow" x="-30%" y="-30%" width="160%" height="180%"><feDropShadow dx="0" dy="5" stdDeviation="5" flood-color="#233941" flood-opacity=".2"/></filter>
+</defs>
+<rect width="1200" height="760" fill="url(#wall)"/><path d="M0 654H1200" stroke="#c6d0d0"/>
+<!-- laboratory bench -->
+<rect x="26" y="666" width="1148" height="55" rx="6" fill="url(#wood)" stroke="#806749"/><rect x="26" y="666" width="1148" height="55" rx="6" fill="url(#grain)"/><path d="M28 674H1172" stroke="#e8cfaa" stroke-width="2"/><rect x="47" y="721" width="1106" height="13" rx="2" fill="#526268"/>
+<!-- support assembly -->
+<g filter="url(#shadow)"><rect x="375" y="642" width="393" height="24" rx="4" fill="url(#dark)" stroke="#38484d"/><rect x="400" y="628" width="344" height="16" rx="3" fill="url(#steel)" stroke="#73868a"/><rect x="405" y="108" width="26" height="524" rx="5" fill="url(#steel)" stroke="#677b80"/><rect x="711" y="108" width="26" height="524" rx="5" fill="url(#steel)" stroke="#677b80"/><rect x="392" y="71" width="358" height="34" rx="4" fill="url(#steel)" stroke="#657b80"/><rect x="400" y="100" width="342" height="12" rx="3" fill="url(#dark)"/><path d="M431 119L454 105H431M711 119L688 105H711" fill="#87999c" stroke="#617478"/></g>
+<g fill="#52656b" stroke="#e3e9e8" stroke-width="1.5"><circle cx="417" cy="88" r="6"/><circle cx="724" cy="88" r="6"/><circle cx="415" cy="637" r="5"/><circle cx="728" cy="637" r="5"/></g>
+<rect x="449" y="34" width="244" height="30" rx="3" fill="#e9eeed" stroke="#98a8aa"/><text x="571" y="54" text-anchor="middle" class="engrave">БАЛЛИСТИЧЕСКИЙ МАЯТНИК</text>
+<!-- scale and axis reference -->
+<path d="M571 120V554" stroke="#8e9da0" stroke-dasharray="5 6" opacity=".55"/><path d="M571 469H936" stroke="#9aa7a7" stroke-dasharray="7 6" opacity=".7"/>
+<g id="scale"><path id="scaleBand" fill="#eef1ee" stroke="#87999a" stroke-width="1.3"/><g id="ticks"/></g><text x="497" y="598" font-size="14" text-anchor="middle" font-weight="650">Смещение s, мм</text><text x="497" y="616" class="micro" text-anchor="middle">хорда траектории</text>
+<!-- moving pendulum, radius 350 px -->
+<g id="swing" transform="rotate(0 571 120)"><path d="M565 120V442M577 120V442" stroke="#839396" stroke-width="2"/><path d="M565 120V442" stroke="#e8eeee" stroke-width=".65"/><g id="bob" tabindex="0" role="button" aria-label="Маятник: перетащите для свободных колебаний; клавиши влево и вправо задают отклонение"><rect x="520" y="428" width="102" height="83" fill="transparent"/><rect x="548" y="435" width="45" height="9" rx="2" fill="url(#steel)" stroke="#6e8084"/><rect x="525" y="444" width="91" height="51" rx="5" fill="url(#cylinder)" stroke="#465d63" stroke-width="1.4"/><ellipse cx="525" cy="469" rx="9" ry="25" fill="#7e9296" stroke="#495f64"/><ellipse cx="616" cy="469" rx="8" ry="25" fill="#c5a67c" stroke="#6f6658" stroke-width="1.4"/><ellipse cx="616" cy="469" rx="5" ry="20" fill="#ae8d64" opacity=".55"/><circle id="hitMark" cx="619" cy="469" r="3" fill="#34352e" visibility="hidden"/><rect x="543" y="458" width="48" height="22" rx="2" fill="#e2e8e7" stroke="#677d80"/><text x="567" y="473" font-size="11" text-anchor="middle" font-weight="650">200 г</text><path d="M571 495V524" stroke="#52676c" stroke-width="1.8"/><path d="M566 520L571 531L576 520Z" fill="#52676c"/></g></g>
+<g><rect x="551" y="101" width="40" height="21" rx="4" fill="url(#dark)"/><circle cx="571" cy="120" r="10" fill="url(#steel)" stroke="#55686c"/><circle cx="571" cy="120" r="3.5" fill="#485b61"/></g>
+<!-- retained peak cursor -->
+<g id="peak" transform="rotate(0 571 120)"><path d="M564 535H578L571 546Z" fill="#bb602a" stroke="#8c451e"/><path d="M571 546V556" stroke="#bb602a" stroke-width="2.5"/></g>
+<g transform="translate(741 252)"><rect width="143" height="76" rx="5" fill="url(#plastic)" stroke="#94a4a7"/><text x="12" y="22" class="micro" font-weight="700">ПАСПОРТ МАЯТНИКА</text><text x="12" y="44" class="small">M = 200,0 г</text><text x="12" y="63" class="small">l = 600,0 мм</text></g>
+<!-- peak indicator, calibrated display -->
+<g transform="translate(755 537)" filter="url(#shadow)"><rect width="172" height="108" rx="8" fill="url(#dark)" stroke="#263b41"/><text x="12" y="18" style="fill:#e2ebea" class="micro" font-weight="650">ФИКСАТОР МАКСИМУМА</text><rect x="12" y="26" width="148" height="38" rx="3" fill="url(#lcd)" stroke="#52685d"/><text id="peakValue" x="120" y="53" class="lcd" font-size="26" text-anchor="end">0</text><text x="127" y="52" class="lcd" font-size="13">мм</text><g id="zeroPeak" class="control" role="button" tabindex="0" aria-label="Обнулить указатель максимума"><rect class="key" x="12" y="75" width="148" height="24" rx="4" fill="#d5dedc" stroke="#a4b2b1"/><text x="86" y="91" text-anchor="middle" class="micro">СБРОС УКАЗАТЕЛЯ</text></g></g>
+<!-- fixed, schematic external pneumatic apparatus; no internal construction -->
+<g transform="translate(948 428)" filter="url(#shadow)"><rect x="-3" y="199" width="185" height="39" rx="4" fill="url(#dark)" stroke="#405259"/><rect x="77" y="91" width="31" height="110" rx="3" fill="url(#steel)" stroke="#6b7d82"/><path d="M59 96H125V113H59Z" fill="#63777d" stroke="#44575d"/><rect x="-20" y="30" width="116" height="20" rx="4" fill="url(#steel)" stroke="#47595f"/><rect x="-22" y="32" width="12" height="16" rx="2" fill="#465b60"/><rect x="-2" y="24" width="132" height="37" rx="7" fill="url(#dark)" stroke="#34494e"/><path d="M81 60H121L141 108Q141 118 130 118H104L88 89Z" fill="url(#dark)" stroke="#263b41"/><path d="M55 60H85L96 85H63Q51 85 51 75Z" fill="none" stroke="#415359" stroke-width="6"/><text x="51" y="47" text-anchor="middle" style="fill:#e3e9e8" class="micro">ПНЕВМАТИЧЕСКИЙ</text><circle id="loadedLamp" cx="115" cy="36" r="4" fill="#83918d"/></g>
+<g id="load" class="control" role="button" tabindex="0" aria-label="Перенести взвешенную пулю в пневматический пистолет" transform="translate(948 563)"><rect class="key" width="182" height="32" rx="5" fill="url(#plastic)" stroke="#86999b"/><text x="91" y="21" class="small" text-anchor="middle">Перенести пулю</text></g><g id="fire" class="control" role="button" tabindex="0" aria-label="Выполнить виртуальный выстрел" transform="translate(948 603)"><rect class="key" width="182" height="39" rx="5" fill="#b9d1cd" stroke="#6a9690"/><text x="91" y="25" class="small" font-weight="700" text-anchor="middle">ВЫСТРЕЛ</text></g>
+<!-- digital balance -->
+<g transform="translate(46 462)" filter="url(#shadow)"><rect x="22" y="17" width="250" height="16" rx="5" fill="url(#steel)" stroke="#7c8e92"/><rect x="108" y="30" width="74" height="13" fill="#75888b"/><path d="M15 42H278Q288 42 291 57L300 171H0L9 57Q10 42 15 42Z" fill="url(#plastic)" stroke="#7c8d90"/><rect y="160" width="300" height="12" rx="4" fill="#53676b"/><text x="18" y="64" class="engrave">ВЕСЫ</text><text x="278" y="64" class="micro" text-anchor="end">d = 0,001 г</text><rect x="19" y="73" width="261" height="52" rx="5" fill="#354b4c"/><rect x="26" y="79" width="247" height="40" rx="3" fill="url(#lcd)"/><text id="massValue" x="230" y="108" text-anchor="end" class="lcd" font-size="30">0.000</text><text x="243" y="107" class="lcd" font-size="16">г</text><g id="tare" class="control" role="button" tabindex="0" aria-label="Обнулить пустые весы"><rect class="key" x="20" y="132" width="105" height="23" rx="4" fill="#e5e9e8" stroke="#809295"/><text x="72" y="148" text-anchor="middle" class="micro">НОЛЬ</text></g><g id="unweigh" class="control" role="button" tabindex="0" aria-label="Убрать пулю с весов"><rect class="key" x="137" y="132" width="143" height="23" rx="4" fill="#e5e9e8" stroke="#809295"/><text x="209" y="148" text-anchor="middle" class="micro">СНЯТЬ ПУЛЮ</text></g><g id="panSample" visibility="hidden"><ellipse cx="147" cy="17" rx="15" ry="3" fill="#273b4140"/><path d="M136 6Q147 2 153 7L160 12L153 17H136Z" fill="url(#steel)" stroke="#576a6d"/></g></g>
+<!-- sample tray -->
+<g transform="translate(48 347)"><rect width="295" height="93" rx="7" fill="#b7c1c0" stroke="#819294"/><rect x="6" y="6" width="283" height="81" rx="5" fill="#dce3e0" stroke="#aab7b5"/><text x="15" y="24" class="engrave">ОБРАЗЦЫ ПУЛЬ</text><g id="samples"/></g>
+<!-- stopwatch -->
+<g transform="translate(65 83)" filter="url(#shadow)"><rect x="77" y="-13" width="55" height="22" rx="5" fill="url(#steel)" stroke="#75878b"/><rect x="14" y="3" width="220" height="221" rx="40" fill="url(#dark)" stroke="#263a40"/><rect x="23" y="13" width="202" height="200" rx="34" fill="url(#plastic)" stroke="#98a7a9"/><text x="124" y="42" class="engrave" text-anchor="middle">СЕКУНДОМЕР</text><rect x="42" y="55" width="165" height="70" rx="7" fill="#44595b"/><rect x="48" y="61" width="153" height="58" rx="4" fill="url(#lcd)"/><text id="clockValue" x="124" y="95" font-size="29" text-anchor="middle" class="lcd">00.00</text><text x="124" y="110" class="lcd micro" text-anchor="middle">секунды</text><g id="clockToggle" class="control" tabindex="0" role="button" aria-label="Запуск или остановка секундомера"><rect class="key" x="40" y="140" width="168" height="31" rx="7" fill="#c2d5ce" stroke="#7b9b91"/><text id="clockLabel" x="124" y="160" text-anchor="middle" class="small" font-weight="650">ПУСК / СТОП</text></g><g id="clockReset" class="control" tabindex="0" role="button" aria-label="Сброс секундомера"><rect class="key" x="76" y="180" width="96" height="25" rx="6" fill="#edf0ee" stroke="#879b9b"/><text x="124" y="197" class="micro" text-anchor="middle">СБРОС</text></g></g>
+<!-- pendulum operation controls on base -->
+<g id="stop" class="control" tabindex="0" role="button" aria-label="Остановить маятник" transform="translate(426 631)"><rect class="key" width="136" height="27" rx="4" fill="#dbe4e1" stroke="#78908f"/><text x="68" y="18" class="micro" text-anchor="middle">ОСТАНОВИТЬ</text></g><g id="extract" class="control" tabindex="0" role="button" aria-label="Удалить пулю из маятника" transform="translate(570 631)"><rect class="key" width="136" height="27" rx="4" fill="#dbe4e1" stroke="#78908f"/><text x="68" y="18" class="micro" text-anchor="middle">ИЗВЛЕЧЬ ПУЛЮ</text></g>
+<text x="571" y="693" text-anchor="middle" class="small" style="fill:#3f352b;font-weight:600">Для свободных колебаний отклоните маятник мышью и отпустите</text>
+</svg><div class="foot" role="status" aria-live="polite"><i class="dot"></i><span id="status">Выберите пулю на лотке для взвешивания.</span></div></div></main>
+<script>
+'use strict';
+// 1. Physical model (SI units). A rigid pendulum with a small cylindrical bob.
+// J includes the cylinder's own central inertia and the embedded point mass.
+// Ideal instantaneous perfectly inelastic impact; negligible external angular impulse.
+// The incoming virtual projectile speed is an internal fixed model parameter, not a readout.
+// Friction, air resistance, suspension mass and pointer loading are neglected. The pointer
+// reports the maximum chord displacement, not the horizontal projection or arc length.
+const Physics=Object.freeze({g:9.81,M:.200,l:.600,r:.035,a:.125,v:115,
+ inertia(m=0){return (this.M+m)*this.l**2+this.M*(3*this.r**2+this.a**2)/12},
+ omega(m){return m*this.v*this.l/this.inertia(m)},
+ accel(theta,m){return -(this.M+m)*this.g*this.l/this.inertia(m)*Math.sin(theta)},
+ chord(theta){return 2*this.l*Math.sin(Math.abs(theta)/2)},
+ angle(s){return 2*Math.asin(s/(2*this.l))},
+ step(theta,omega,m,dt){ // velocity Verlet, symplectic second order
+  const half=omega+this.accel(theta,m)*dt/2;const next=theta+half*dt;
+  return [next,half+this.accel(next,m)*dt/2];}
+});
+// 2. State and instruments
+const samples=[.0005,.0008,.001];const initial=()=>({pan:null,loaded:null,embedded:0,theta:0,omega:0,moving:false,drag:false,peak:0,clockRun:false,clockAccum:0,clockStart:0});let S=initial();
+const $=id=>document.getElementById(id);const svg=$('apparatus');const NS='http://www.w3.org/2000/svg';const pivot={x:571,y:120};
+function el(tag,attrs,parent){const n=document.createElementNS(NS,tag);for(const [k,v] of Object.entries(attrs))n.setAttribute(k,v);parent.append(n);return n;}
+function pt(r,t){return [pivot.x-r*Math.sin(t),pivot.y+r*Math.cos(t)];}
+function pathArc(r,t0,t1){let a=pt(r,t0),b=pt(r,t1);return `M${a.join(' ')} A${r} ${r} 0 0 1 ${b.join(' ')}`;}
+// 3. Vector scale: graduated in chord displacement, 0 to 180 mm.
+const tMax=Physics.angle(.18), tRight=-Physics.angle(.008);const outer=441,inner=414;
+let a=pt(outer,tRight),b=pt(outer,tMax),c=pt(inner,tMax),d=pt(inner,tRight);
+$('scaleBand').setAttribute('d',`M${a.join(' ')} A${outer} ${outer} 0 0 1 ${b.join(' ')} L${c.join(' ')} A${inner} ${inner} 0 0 0 ${d.join(' ')} Z`);
+for(let mm=0;mm<=180;mm+=5){const t=Math.sign(mm)*Physics.angle(Math.abs(mm)/1000);let q=pt(inner,t),p=pt(mm%20===0?outer-3:mm%10===0?inner+17:inner+10,t);el('line',{x1:q[0],y1:q[1],x2:p[0],y2:p[1],stroke:'#53696c','stroke-width':mm%20===0?1.5:.85},$('ticks'));if(mm%40===0){let l=pt(outer+14,t);let n=el('text',{x:l[0],y:l[1]+4,'font-size':11,'text-anchor':'middle'},$('ticks'));n.textContent=mm<0?Math.abs(mm):mm;}}
+function bind(node,fn){node.addEventListener('click',()=>{if(node.getAttribute('aria-disabled')!=='true')fn()});node.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();if(node.getAttribute('aria-disabled')!=='true')fn()}});}
+const sampleNodes=samples.map((m,i)=>{const g=el('g',{transform:`translate(${17+i*90} 32)`,class:'control',tabindex:'0',role:'button','aria-label':`Взвесить образец ${i+1}`},$('samples'));el('rect',{class:'key',width:80,height:42,rx:4,fill:'#b9c5c2',stroke:'#9baca8'},g);el('ellipse',{cx:40,cy:24,rx:17,ry:4,fill:'#394f5140'},g);el('path',{d:`M${27-i*2} 12 Q40 8 47 12 L${53+i*2} 19 L47 25 H${27-i*2} Z`,fill:'url(#steel)',stroke:'#61777a'},g);let t=el('text',{x:40,y:37,'text-anchor':'middle','font-size':10},g);t.textContent=`№ ${i+1}`;bind(g,()=>{S.pan=i;status('Пуля на чашке весов. Запишите показание или перенесите пулю.');render()});return g;});
+function status(s){$('status').textContent=s;}
+function clockTime(now=performance.now()){return S.clockAccum+(S.clockRun?(now-S.clockStart)/1000:0)}
+function setDisabled(id,disabled){$(id).setAttribute('aria-disabled',String(disabled));}
+// 4. Rendering and measurement: display resolution 1 mm and 0.001 g; stopwatch 0.01 s.
+function render(now=performance.now()){
+ $('swing').setAttribute('transform',`rotate(${S.theta*180/Math.PI} 571 120)`);
+ $('peak').setAttribute('transform',`rotate(${Physics.angle(Math.min(S.peak,.18))*180/Math.PI} 571 120)`);
+ $('peakValue').textContent=S.peak>.180?'HI':Math.round(S.peak*1000);
+ $('massValue').textContent=S.pan===null?'0.000':(samples[S.pan]*1000).toFixed(3);
+ $('panSample').setAttribute('visibility',S.pan===null?'hidden':'visible');$('hitMark').setAttribute('visibility',S.embedded?'visible':'hidden');$('loadedLamp').setAttribute('fill',S.loaded===null?'#83918d':'#80df9e');
+ $('clockValue').textContent=clockTime(now).toFixed(2).padStart(5,'0');$('clockLabel').textContent=S.clockRun?'СТОП':'ПУСК';
+ setDisabled('load',S.pan===null||S.loaded!==null||S.embedded>0||S.moving||S.drag||Math.abs(S.theta)>1e-6);setDisabled('fire',S.loaded===null||S.embedded>0||S.moving||S.drag||Math.abs(S.theta)>1e-6);setDisabled('extract',!S.embedded||S.moving||S.drag);setDisabled('stop',!S.moving&&!S.drag&&Math.abs(S.theta)<1e-6);setDisabled('unweigh',S.pan===null);setDisabled('tare',S.pan!==null);setDisabled('zeroPeak',S.moving||S.drag);
+ sampleNodes.forEach((n,i)=>n.setAttribute('aria-disabled',String(S.pan===i||S.loaded===i)));
+}
+// 5. Equipment controls and physical transitions.
+bind($('load'),()=>{S.loaded=S.pan;S.pan=null;status('Пуля перенесена. Маятник в равновесии; установка готова к выстрелу.');render()});
+bind($('fire'),()=>{S.embedded=samples[S.loaded];S.loaded=null;S.theta=0;S.omega=Physics.omega(S.embedded);S.peak=0;S.moving=true;status('Пуля застряла в маятнике. Зафиксируйте максимальное смещение после первого отклонения.');render()});
+bind($('stop'),()=>{S.theta=0;S.omega=0;S.moving=false;S.drag=false;dragId=null;$('bob').classList.remove('dragging');status('Маятник остановлен. Указатель максимума сохраняет показание.');render()});
+bind($('extract'),()=>{S.embedded=0;status('Пуля удалена. Маятник готов к следующему опыту.');render()});
+bind($('zeroPeak'),()=>{S.peak=0;status('Указатель максимального смещения обнулён.');render()});
+bind($('tare'),()=>{status('Пустые весы обнулены.');render()});
+bind($('unweigh'),()=>{S.pan=null;status('Чаша весов свободна.');render()});
+bind($('clockToggle'),()=>{const now=performance.now();if(S.clockRun){S.clockAccum=clockTime(now);S.clockRun=false;}else{S.clockStart=now;S.clockRun=true;}render(now)});
+bind($('clockReset'),()=>{S.clockAccum=0;S.clockStart=performance.now();S.clockRun=false;render()});
+$('reset').addEventListener('click',()=>{S=initial();dragId=null;$('bob').classList.remove('dragging');status('Выберите пулю на лотке для взвешивания.');render()});
+let dragId=null;function local(e){let p=svg.createSVGPoint();p.x=e.clientX;p.y=e.clientY;return p.matrixTransform(svg.getScreenCTM().inverse());}
+$('bob').addEventListener('pointerdown',e=>{if(e.button!==0||S.moving||S.drag)return;e.preventDefault();dragId=e.pointerId;$('bob').setPointerCapture(e.pointerId);S.drag=true;S.omega=0;$('bob').classList.add('dragging');status('Отклоните маятник и отпустите для свободных колебаний.');});
+$('bob').addEventListener('pointermove',e=>{if(!S.drag||e.pointerId!==dragId)return;let p=local(e);S.theta=Math.max(-.25,Math.min(.25,Math.atan2(pivot.x-p.x,p.y-pivot.y)));render()});
+function release(e){if(!S.drag||e.pointerId!==dragId)return;S.drag=false;dragId=null;$('bob').classList.remove('dragging');S.omega=0;S.moving=Math.abs(S.theta)>.002;if(!S.moving)S.theta=0;else S.peak=Math.max(S.peak,Physics.chord(S.theta));status(S.moving?'Свободные колебания. Для измерения периода воспользуйтесь секундомером.':'Маятник в равновесии.');render()}
+$('bob').addEventListener('pointerup',release);$('bob').addEventListener('pointercancel',release);
+$('bob').addEventListener('keydown',e=>{if(S.moving||S.drag)return;if(e.key==='ArrowLeft'||e.key==='ArrowRight'){e.preventDefault();S.theta=Math.max(-.25,Math.min(.25,S.theta+(e.key==='ArrowLeft'?.02:-.02)));render()}else if(e.key==='Enter'||e.key===' '){e.preventDefault();S.omega=0;S.moving=Math.abs(S.theta)>.002;S.peak=Math.max(S.peak,Physics.chord(S.theta));status('Свободные колебания.');render()}});
+// 6. Time integration. All measured time is simulation time while the tab is visible.
+// Fixed small step independent of display refresh; pause both model and stopwatch on hidden tab.
+let last=performance.now(),acc=0,hiddenAt=null;const dt=1/480;
+document.addEventListener('visibilitychange',()=>{const n=performance.now();if(document.hidden){hiddenAt=n;}else{if(hiddenAt!==null&&S.clockRun)S.clockStart+=n-hiddenAt;hiddenAt=null;last=n;acc=0;}});
+function frame(now){if(!document.hidden){let elapsed=Math.max(0,(now-last)/1000);last=now;if(S.moving){acc+=elapsed;while(acc>=dt){[S.theta,S.omega]=Physics.step(S.theta,S.omega,S.embedded,dt);S.peak=Math.max(S.peak,Physics.chord(S.theta));acc-=dt;}}else acc=0;render(now);}requestAnimationFrame(frame)}
+render();requestAnimationFrame(frame);
+</script></body></html>

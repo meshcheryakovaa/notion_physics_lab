@@ -1,0 +1,139 @@
+<!doctype html>
+<html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Лабораторная работа № 4 — Свободное падение тел</title>
+<style>
+:root{color-scheme:light;--ink:#243039;--paper:#e9e9e2}*{box-sizing:border-box}body{margin:0;background:#e4e6e3;color:var(--ink);font:15px system-ui,-apple-system,sans-serif}main{max-width:1280px;margin:auto;padding:16px 18px 12px}header{display:flex;align-items:baseline;gap:14px;flex-wrap:wrap;margin:0 0 10px}h1{font-size:clamp(17px,2.1vw,25px);font-weight:650;margin:0}header span{font-size:12px;letter-spacing:.11em;text-transform:uppercase;color:#5a6668} .bench{background:#f1f0eb;border:1px solid #bec4c0;border-radius:12px;overflow:hidden;box-shadow:0 8px 26px #24303916}svg{display:block;width:100%;height:auto;max-height:calc(100dvh - 116px);min-height:320px;user-select:none;-webkit-user-select:none}svg text{font-family:Arial,sans-serif;pointer-events:none}svg [role=button],svg [role=slider],svg [role=switch]{cursor:pointer;outline:none;touch-action:none}svg [role=slider]{cursor:ns-resize}svg [tabindex]:focus-visible{outline:2px solid #28758f;outline-offset:3px}svg .hit{fill:transparent;stroke:none}svg .off{opacity:.42;cursor:not-allowed}footer{min-height:44px;padding:10px 4px;display:flex;align-items:center;justify-content:space-between;gap:12px;font-size:13px}#status{flex:1}button{font:inherit;background:#f5f5f0;color:#25363c;border:1px solid #aeb8b6;padding:6px 12px;border-radius:6px;cursor:pointer}button:focus-visible{outline:2px solid #28758f} .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}@media(max-width:650px){main{padding:10px 8px}header{gap:4px}svg{max-height:none;min-height:0}footer{align-items:flex-start;font-size:12px} .bench{border-radius:8px}}
+</style></head><body><main><header><span>Физический практикум · № 04</span><h1>Изучение законов свободного падения тел</h1></header>
+<div class="bench"><svg id="rig" viewBox="0 0 1080 700" xmlns="http://www.w3.org/2000/svg" aria-label="Виртуальная установка свободного падения">
+<defs>
+<linearGradient id="wall" x2="0" y2="1"><stop stop-color="#f5f4ef"/><stop offset="1" stop-color="#dce1de"/></linearGradient>
+<linearGradient id="wood" x2="0" y2="1"><stop stop-color="#b8a58d"/><stop offset=".22" stop-color="#d1bea2"/><stop offset="1" stop-color="#9e886e"/></linearGradient>
+<linearGradient id="steel"><stop stop-color="#68757a"/><stop offset=".2" stop-color="#c6d0d1"/><stop offset=".42" stop-color="#f4f6f5"/><stop offset=".68" stop-color="#a3aeb1"/><stop offset="1" stop-color="#536166"/></linearGradient>
+<linearGradient id="steelV" x2="0" y2="1"><stop stop-color="#e1e6e3"/><stop offset=".25" stop-color="#a6b1b1"/><stop offset=".7" stop-color="#7c888b"/><stop offset="1" stop-color="#536165"/></linearGradient>
+<linearGradient id="black" x2=".8" y2="1"><stop stop-color="#4d5351"/><stop offset=".22" stop-color="#262b2c"/><stop offset=".75" stop-color="#111819"/><stop offset="1" stop-color="#383e3d"/></linearGradient>
+<linearGradient id="blackTop" x2="0" y2="1"><stop stop-color="#60645f"/><stop offset="1" stop-color="#252b2b"/></linearGradient>
+<linearGradient id="coil"><stop stop-color="#603928"/><stop offset=".28" stop-color="#c38a50"/><stop offset=".5" stop-color="#e6b778"/><stop offset="1" stop-color="#75472b"/></linearGradient>
+<radialGradient id="ball" cx="33%" cy="25%" r="78%"><stop stop-color="#fff"/><stop offset=".22" stop-color="#d8e1e0"/><stop offset=".54" stop-color="#89979c"/><stop offset=".85" stop-color="#445156"/><stop offset="1" stop-color="#a4b0b0"/></radialGradient>
+<radialGradient id="dial" cx="44%" cy="38%" r="72%"><stop stop-color="#fffdf2"/><stop offset="1" stop-color="#e0ddca"/></radialGradient>
+<linearGradient id="glass" x2=".9" y2="1"><stop stop-color="#fff" stop-opacity=".35"/><stop offset=".45" stop-color="#fff" stop-opacity="0"/><stop offset="1" stop-color="#b3d4d7" stop-opacity=".14"/></linearGradient>
+<pattern id="texture" width="5" height="5" patternUnits="userSpaceOnUse"><path d="M0 1h5M0 4h5" stroke="#fff" stroke-opacity=".06" stroke-width=".6"/></pattern>
+<filter id="shadow" x="-40%" y="-30%" width="180%" height="170%"><feDropShadow dx="3" dy="5" stdDeviation="5" flood-color="#222b2c" flood-opacity=".22"/></filter>
+<pattern id="mesh" width="9" height="9" patternUnits="userSpaceOnUse"><path d="M-5 0L9 14M0-5L14 9M-5 9L9-5M0 14L14 0" stroke="#657473" stroke-width=".7" opacity=".55"/></pattern>
+<g id="screw"><circle r="4.1" fill="url(#steelV)" stroke="#526060" stroke-width=".8"/><path d="M-2.5 0h5" stroke="#485657" stroke-width="1"/></g>
+</defs>
+<!-- Графическая модель: фронтальный вид, условно реконструированный по рис. 38–40. -->
+<rect width="1080" height="700" fill="url(#wall)"/><path d="M0 623H1080V700H0Z" fill="url(#wood)"/><path d="M0 623H1080" stroke="#a29480" stroke-width="2"/><path d="M0 665H1080M0 692H1080" stroke="#8c795f" opacity=".24"/>
+<ellipse cx="259" cy="650" rx="173" ry="13" fill="#333c3b" opacity=".15"/><ellipse cx="775" cy="641" rx="243" ry="13" fill="#333c3b" opacity=".12"/>
+<!-- Штатив и линейка -->
+<g filter="url(#shadow)"><path d="M115 604H385L411 634H89Z" fill="url(#blackTop)" stroke="#444b49" stroke-width="1.5"/><rect x="89" y="634" width="322" height="15" rx="4" fill="url(#black)"/><rect x="118" y="647" width="36" height="6" rx="2" fill="#262b29"/><rect x="346" y="647" width="36" height="6" rx="2" fill="#262b29"/>
+<rect x="201" y="592" width="44" height="30" rx="4" fill="url(#steelV)" stroke="#65706e"/><ellipse cx="223" cy="592" rx="22" ry="6" fill="url(#steel)" stroke="#75817e"/>
+<rect x="210" y="52" width="26" height="552" rx="3" fill="url(#steel)" stroke="#566568"/><rect x="181" y="64" width="28" height="531" fill="#e6e1d1" stroke="#8d9388"/><rect x="184" y="66" width="23" height="527" fill="#f2eee0"/><g id="rulerTicks"/></g>
+<text x="193" y="57" font-size="11" fill="#52605d" text-anchor="middle">см</text>
+<!-- Провода перемещаются вслед за обоймами -->
+<g fill="none" stroke-linecap="round"><path id="magWireShadow" stroke="#2d3536" stroke-width="7" opacity=".13" transform="translate(2 3)"/><path id="magWire" stroke="#333c3d" stroke-width="4.5"/><path id="magWireRed" stroke="#7c4138" stroke-width="3.5"/><path id="trapWire" stroke="#3a4645" stroke-width="4.5"/><path d="M872 486C936 461 971 436 951 369S919 98 842 107" stroke="#303a39" stroke-width="4.5"/><path d="M899 487C974 459 994 429 977 367S945 88 871 107" stroke="#774439" stroke-width="3.5"/></g>
+<!-- Ось падения -->
+<line id="axis" x1="338" x2="338" y1="177" y2="540" stroke="#778b8b" stroke-width="1" stroke-dasharray="5 7" opacity=".55"/>
+<g id="heightDim" fill="none" stroke="#607573" stroke-width="1"><path id="dimLine"/><path id="dimEnds"/><rect id="dimBg" x="370" y="300" width="94" height="29" rx="3" fill="#f1f2eb" stroke="#bac4bd"/><text id="heightText" x="417" y="319" text-anchor="middle" font-size="14" fill="#2b4446" stroke="none" font-weight="bold">h</text></g>
+<!-- Верхняя обойма, магнит -->
+<g id="upper" role="slider" tabindex="0" aria-label="Высота верхней обоймы" aria-valuemin="0" aria-valuemax="100" aria-valuenow="100"><title>Перетащите верхнюю обойму вверх или вниз</title><rect class="hit" x="171" y="-56" width="198" height="77"/>
+<rect x="199" y="-50" width="48" height="27" rx="3" fill="url(#steelV)" stroke="#536264"/><rect x="203" y="-47" width="39" height="4" rx="1" fill="#e6ebe7" opacity=".7"/><path id="upperIndex" fill="#a7593e" stroke="#754330"/><path id="upperIndexLink" fill="none" stroke="#7c8984" stroke-width="2"/><rect x="247" y="-46" width="89" height="12" rx="2" fill="url(#steel)" stroke="#6b797a"/>
+<rect x="234" y="-44" width="20" height="8" rx="2" fill="#333e3e"/><ellipse cx="257" cy="-40" rx="9" ry="10" fill="url(#blackTop)" stroke="#212b2b"/><path d="M253 -48v16M258 -49v18M262 -46v12" stroke="#707675" stroke-width="1"/>
+<path d="M319 -35h38v10h-38z" fill="url(#steelV)" stroke="#526062"/><rect x="316" y="-26" width="44" height="24" rx="4" fill="url(#black)" stroke="#2e393a"/><rect x="321" y="-24" width="34" height="18" rx="2" fill="url(#coil)"/><g id="windings" stroke="#77452a" stroke-width=".8" opacity=".85"/><path d="M316 -6H360V0H316Z" fill="url(#steelV)" stroke="#536263"/><rect x="332" y="0" width="12" height="3" rx="1" fill="#596768"/><text x="369" y="-10" font-size="15" fill="#405154" font-style="italic">М</text><circle id="magLamp" cx="349" cy="-30" r="3" fill="#6b756d" stroke="#414b45"/>
+</g>
+<!-- Нижняя обойма, контактная заслонка и ловушка -->
+<g id="lower" role="slider" tabindex="0" aria-label="Высота нижней обоймы" aria-valuemin="5" aria-valuemax="95" aria-valuenow="10"><title>Перетащите нижнюю обойму; щелчок по заслонке восстанавливает контакт</title><rect class="hit" x="171" y="-18" width="129" height="46"/>
+<rect x="199" y="-11" width="48" height="24" rx="3" fill="url(#steelV)" stroke="#536264"/><path d="M199 -4H185L179 0L185 4H199" fill="#a7593e" stroke="#754330"/><rect x="244" y="-5" width="67" height="10" rx="2" fill="url(#steel)" stroke="#6b797a"/><ellipse cx="257" cy="0" rx="9" ry="10" fill="url(#blackTop)" stroke="#212b2b"/><path d="M253 -8v16M258 -9v18M262 -6v12" stroke="#707675"/>
+<path d="M309 7L315 26Q322 46 338 47Q354 46 361 26L367 7Z" fill="#d3d9d3" fill-opacity=".66" stroke="#566563" stroke-width="1.6"/><path d="M309 7L315 26Q322 46 338 47Q354 46 361 26L367 7Z" fill="url(#mesh)"/><path d="M311 7H365" stroke="#566563" stroke-width="5" stroke-linecap="round"/>
+<g id="flap" role="switch" tabindex="0" aria-label="Контактная заслонка П2" aria-checked="true"><title>Нажмите, чтобы восстановить контакт П2 или разомкнуть его</title><rect class="hit" x="300" y="-15" width="77" height="34"/><rect x="305" y="-5" width="66" height="9" rx="2" fill="url(#steelV)" stroke="#52635f"/><circle cx="311" cy="0" r="4" fill="#5b6866"/><path id="flapPlate" d="M311 0H366" stroke="#b2bcb5" stroke-width="4" stroke-linecap="round"/><circle id="contactDot" cx="366" cy="0" r="3.3" fill="#a68147"/><text x="378" y="6" font-size="13" fill="#405154">П₂</text></g></g>
+<g id="fallBall" role="button" tabindex="0" aria-label="Стальной шарик"><title>Щёлкните по шарику в ловушке, чтобы вернуть его к включённому магниту</title><circle class="hit" r="19"/><circle id="movingSphere" r="8" fill="url(#ball)" stroke="#536164" stroke-width=".7"/></g>
+<!-- Электросекундомер ПВ-53Л, реконструкция корпуса и циферблата -->
+<g transform="translate(600 105)" filter="url(#shadow)">
+<path d="M15 22L37 4H294L314 23V292L300 311H14L0 292V38Z" fill="url(#blackTop)" stroke="#343d3b" stroke-width="2"/>
+<rect x="0" y="22" width="300" height="285" rx="16" fill="url(#black)" stroke="#151c1e" stroke-width="2"/><rect x="5" y="27" width="290" height="275" rx="12" fill="url(#texture)" stroke="#6b7069" stroke-opacity=".35"/><path d="M14 309H288L302 321H24Z" fill="#353c3b" stroke="#1c2525"/>
+<g id="terminals"/>
+<rect x="28" y="46" width="244" height="230" rx="7" fill="#d9d6c6" stroke="#10191a" stroke-width="3"/><rect x="34" y="52" width="232" height="218" rx="3" fill="#e7e4d3" stroke="#969a8d"/>
+<use href="#screw" x="41" y="59"/><use href="#screw" x="259" y="59"/><use href="#screw" x="41" y="263"/><use href="#screw" x="259" y="263"/>
+<circle cx="150" cy="158" r="99" fill="url(#dial)" stroke="#535b54" stroke-width="1.6"/><g id="dialTicks"/>
+<text x="150" y="110" text-anchor="middle" font-size="17" font-weight="bold" fill="#3a413a">СЕК</text><text x="150" y="123" text-anchor="middle" font-size="9" fill="#49544b">ЭЛЕКТРОСЕКУНДОМЕР</text><text x="150" y="136" text-anchor="middle" font-size="9" fill="#49544b">ПВ-53Л</text>
+<circle cx="150" cy="213" r="25" fill="#e9e5d4" stroke="#737b6d"/><g id="subTicks"/><text x="150" y="205" font-size="7" text-anchor="middle" fill="#565d50">сек</text><g id="subNeedle"><path d="M150 218V194" stroke="#363e37" stroke-width="1.5"/></g><circle cx="150" cy="213" r="2.8" fill="#353c36"/>
+<g id="needle"><path d="M147 170L148 69L150 61L152 69L153 170Z" fill="#222c2b"/><path d="M150 72V155" stroke="#67716a" stroke-width=".8"/></g><circle cx="150" cy="158" r="6" fill="#414944" stroke="#121d1a"/><circle cx="148.4" cy="156.4" r="1.4" fill="#a7aea0"/>
+<circle cx="150" cy="158" r="98" fill="url(#glass)" pointer-events="none"/>
+<text x="150" y="291" text-anchor="middle" font-size="11" fill="#a7aaa0" letter-spacing="1.4">ПВ–53Л</text>
+<g id="resetTimer" role="button" tabindex="0" aria-label="Сброс секундомера"><title>Нажать боковой рычаг сброса секундомера</title><rect class="hit" x="292" y="147" width="58" height="45"/><rect x="298" y="160" width="28" height="10" rx="2" fill="url(#steel)" stroke="#2c3939"/><rect x="323" y="153" width="11" height="24" rx="3" fill="url(#blackTop)" stroke="#202a29"/><path d="M326 157v16M330 157v16" stroke="#666e68"/><text x="344" y="151" font-size="11" fill="#4d5b59">Сброс</text></g>
+</g>
+<!-- Коммутационная панель, П1 и П2 -->
+<g transform="translate(605 467)" filter="url(#shadow)"><rect x="0" y="0" width="316" height="150" rx="8" fill="url(#black)" stroke="#343c3a" stroke-width="2"/><rect x="9" y="9" width="298" height="132" rx="4" fill="#b9c0b9" stroke="#727f78"/><rect x="14" y="14" width="288" height="122" fill="url(#steelV)" opacity=".48"/><use href="#screw" x="18" y="18"/><use href="#screw" x="298" y="18"/><use href="#screw" x="18" y="132"/><use href="#screw" x="298" y="132"/>
+<text x="158" y="29" fill="#3c4946" font-size="12" text-anchor="middle" letter-spacing="1.2">КОММУТАЦИЯ</text>
+<g id="switch1" role="switch" tabindex="0" aria-label="Переключатель П1" aria-checked="false"><title>П1: замкнуть — включить магнит; разомкнуть — отпустить шарик</title><rect class="hit" x="27" y="36" width="122" height="96"/><text x="87" y="50" font-size="17" fill="#293b39" font-weight="bold" text-anchor="middle">П₁</text><ellipse cx="87" cy="84" rx="25" ry="20" fill="url(#blackTop)" stroke="#49534e"/><circle cx="87" cy="84" r="15" fill="url(#steel)" stroke="#65726b"/><path id="lever1" stroke="#242e2d" stroke-width="9" stroke-linecap="round"/><path id="lever1shine" stroke="#b8c2bd" stroke-width="4.5" stroke-linecap="round"/><text id="label1" x="87" y="124" font-size="11" text-anchor="middle" fill="#354640">РАЗОМКНУТ</text></g>
+<path d="M158 40V127" stroke="#7a8980"/>
+<g id="switch2" role="switch" tabindex="0" aria-label="Переключатель П2" aria-checked="true"><title>П2: восстановить контакт заслонки ловушки</title><rect class="hit" x="170" y="36" width="120" height="96"/><text x="229" y="50" font-size="17" fill="#293b39" font-weight="bold" text-anchor="middle">П₂</text><ellipse cx="229" cy="84" rx="25" ry="20" fill="url(#blackTop)" stroke="#49534e"/><circle cx="229" cy="84" r="15" fill="url(#steel)" stroke="#65726b"/><path id="lever2" stroke="#242e2d" stroke-width="9" stroke-linecap="round"/><path id="lever2shine" stroke="#b8c2bd" stroke-width="4.5" stroke-linecap="round"/><text id="label2" x="229" y="124" font-size="11" text-anchor="middle" fill="#354640">ЗАМКНУТ</text></g></g>
+<!-- Лоток сменных стальных шариков -->
+<g transform="translate(441 563)"><path d="M0 24L12 12H124L140 24V69H0Z" fill="url(#steelV)" stroke="#7a8580"/><rect x="5" y="27" width="130" height="39" rx="4" fill="#505c59" stroke="#343f3b"/><rect x="7" y="29" width="126" height="35" rx="3" fill="#687571"/><text x="70" y="5" text-anchor="middle" font-size="11" fill="#4b5b58" letter-spacing=".7">СТАЛЬНЫЕ ШАРИКИ</text><g id="ballTray"/></g>
+<text x="25" y="679" fill="#605b4e" font-size="12" letter-spacing="1">ЛАБОРАТОРНЫЙ СТОЛ</text>
+<g id="magTarget" role="button" tabindex="0" aria-label="Поднести выбранный шарик к электромагниту"><title>Поднести выбранный шарик к электромагниту</title><rect class="hit" x="311" y="0" width="54" height="35"/></g>
+</svg></div><footer><div id="status" role="status" aria-live="polite"></div><button id="resetAll" type="button">Исходное положение</button></footer><div class="sr" id="accessibleMeasure" aria-live="polite"></div></main>
+<script>
+'use strict';
+// 1. Физико-математическая модель. Пренебрегаем сопротивлением воздуха,
+// остаточной намагниченностью, задержкой контактов и временем срабатывания ЭС.
+// Размеры и массы шаров, диапазон шкалы, геометрия корпуса выбраны для модели:
+// в методичке они не приведены. Шары — однородная сталь, плотность 7850 кг/м³.
+// Измеряем путь от нижней точки шара в исходном положении до плоскости заслонки.
+const Physics=Object.freeze({g:9.81, rho:7850, scale:460, zero:590,
+  radius(d){return d/2000*this.scale},mass(d){return this.rho*4*Math.PI/3*(d/2000)**3*1000},
+  height(top,bottom){return (top-bottom)/100},duration(h){return Math.sqrt(2*h/this.g)},distance(t){return this.g*t*t/2},
+  quantize(t){return Math.round((t+1e-10)*100)/100},y(cm){return this.zero-cm*this.scale/100}});
+const spheres=[24,32,40].map(d=>({d,r:Physics.radius(d),m:Physics.mass(d)}));
+// 2. Единое состояние. Верхняя координата — нижняя точка шара; нижняя — контакт.
+const initial=()=>({top:100,bottom:10,selected:1,location:'tray',p1:false,p2:true,phase:'idle',elapsed:0,shown:0,timing:false,flight:null,message:''});
+let S=initial(), raf=0, drag=null;
+const $=id=>document.getElementById(id), svg=$('rig'), ns='http://www.w3.org/2000/svg';
+const set=(id,attrs)=>{const el=$(id);for(const[k,v]of Object.entries(attrs))el.setAttribute(k,String(v));};
+function node(tag,attrs,parent){const n=document.createElementNS(ns,tag);for(const[k,v]of Object.entries(attrs))n.setAttribute(k,v);parent.append(n);return n;}
+function text(parent,x,y,value,attrs={}){const n=node('text',{x,y,...attrs},parent);n.textContent=value;return n;}
+const fmt=(n,d=0)=>n.toFixed(d).replace('.',',');
+// 3. Построение шкал, клемм и сменных шаров.
+function build(){
+ for(let cm=0;cm<=110;cm++){const y=Physics.y(cm),major=cm%10===0,mid=cm%5===0;node('line',{x1:208-(major?13:mid?9:5),x2:208,y1:y,y2:y,stroke:'#58615a','stroke-width':major?1.1:.7},$('rulerTicks'));if(major)text($('rulerTicks'),192,y+3,cm,{'font-size':9,'text-anchor':'end',fill:'#49534d'});}
+ for(let i=0;i<8;i++)node('path',{d:`M${323+i*4} -24v18`},$('windings'));
+ for(let i=0;i<4;i++){const x=76+i*49;node('rect',{x:x-10,y:2,width:20,height:24,rx:4,fill:'url(#blackTop)',stroke:'#272f2d'},$('terminals'));node('ellipse',{cx:x,cy:3,rx:10,ry:4,fill:'#454d49',stroke:'#222a28'},$('terminals'));node('ellipse',{cx:x,cy:3,rx:4,ry:1.6,fill:'#181e1c'},$('terminals'));}
+ function ticks(parent,cx,cy,r,N,step,medium,small=false){for(let i=0;i<N;i++){const a=i/N*2*Math.PI-Math.PI/2,major=i%step===0,mid=i%medium===0,len=major?(small?5:12):mid?(small?3:8):(small?2:4.7);node('line',{x1:cx+Math.cos(a)*(r-len),y1:cy+Math.sin(a)*(r-len),x2:cx+Math.cos(a)*r,y2:cy+Math.sin(a)*r,stroke:'#333c35','stroke-width':major?(small?.9:1.45):.7},parent);if(major){const rr=r-(small?10:21);text(parent,cx+Math.cos(a)*rr,cy+Math.sin(a)*rr+(small?2.3:4),small?String(i):i===0?'0':`0,${i/10}`,{'font-size':small?6.6:13,'text-anchor':'middle',fill:'#333c35'});}}}
+ ticks($('dialTicks'),150,158,96,100,10,5);ticks($('subTicks'),150,213,23,60,15,5,true);
+ spheres.forEach((b,i)=>{const x=25+i*45,g=node('g',{id:'sphere'+i,role:'button',tabindex:0,'aria-label':`Выбрать стальной шарик, масса ${fmt(b.m,1)} г`},$('ballTray'));node('title',{},g).textContent=`Стальной шарик Ø ${b.d} мм; ${fmt(b.m,1)} г. Нажмите для выбора или поднесения к магниту.`;node('rect',{class:'hit',x:x-21,y:21,width:42,height:47},g);node('rect',{id:'slot'+i,x:x-18,y:30,width:36,height:31,rx:3,fill:'none',stroke:'#6f817a','stroke-width':1.4},g);node('ellipse',{cx:x,cy:46,rx:13,ry:5,fill:'#303a36',opacity:.8},g);node('circle',{id:'spare'+i,cx:x,cy:42,r:b.r,fill:'url(#ball)',stroke:'#455654','stroke-width':.7},g);text(g,x,59,fmt(b.m,0)+' г',{'text-anchor':'middle','font-size':9,fill:'#f0f1e8'});});
+}
+// 4. Отображение состояния; стрелка имеет 100 делений, малый счётчик — 60 с.
+function render(){const b=spheres[S.selected],topY=Physics.y(S.top),bottomY=Physics.y(S.bottom),face=topY-b.r*2-3, h=Physics.height(S.top,S.bottom),yMid=(topY+bottomY)/2;
+ set('upper',{transform:`translate(0 ${face})`,'aria-valuenow':S.top,'aria-valuemin':S.bottom+5});const iy=b.r*2+3;set('upperIndex',{d:`M199 ${iy-4}H185L179 ${iy}L185 ${iy+4}H199Z`});set('upperIndexLink',{d:`M201 -24V${iy}H199`});set('lower',{transform:`translate(0 ${bottomY})`,'aria-valuenow':S.bottom,'aria-valuemax':S.top-5});set('magTarget',{transform:`translate(0 ${face})`});
+ set('axis',{y1:topY,y2:bottomY});set('dimLine',{d:`M338 ${topY}H390V${bottomY}H338`});set('dimEnds',{d:`M385 ${topY+5}L390 ${topY}L395 ${topY+5}M385 ${bottomY-5}L390 ${bottomY}L395 ${bottomY-5}`});set('dimBg',{y:yMid-14});set('heightText',{y:yMid+5});$('heightText').textContent=`h = ${fmt(h,2)} м`;
+ set('magWire',{d:`M358 ${face-24}C436 ${face-32} 461 74 549 74S635 115 676 109`});set('magWireShadow',{d:$('magWire').getAttribute('d')});set('magWireRed',{d:`M359 ${face-18}C433 ${face-16} 481 83 553 83S684 117 725 109`});set('trapWire',{d:`M366 ${bottomY+8}C429 ${bottomY+35} 455 485 523 480S595 461 648 484`});
+ set('magLamp',{fill:S.p1?'#90bc80':'#63716b'});set('flapPlate',{transform:S.p2?'':'rotate(24 311 0)'});set('contactDot',{fill:S.p2?'#b39558':'#777e76'});set('flap',{'aria-checked':S.p2});
+ for(let i=1;i<=2;i++){const closed=S['p'+i],x=i===1?87:229,d=`M${x} 84L${x+(closed?-13:13)} ${closed?67:101}`;set('lever'+i,{d});set('lever'+i+'shine',{d});$('label'+i).textContent=closed?'ЗАМКНУТ':'РАЗОМКНУТ';set('switch'+i,{'aria-checked':closed});}
+ let y=topY-b.r;if(S.location==='fall')y=topY-b.r+Math.min(h,Physics.distance(S.flight.t))*Physics.scale;else if(S.location==='caught')y=bottomY+27-b.r;
+ set('fallBall',{transform:`translate(338 ${y})`,visibility:S.location==='tray'?'hidden':'visible',tabindex:S.location==='tray'?-1:0});set('movingSphere',{r:b.r});
+ spheres.forEach((_,i)=>{set('slot'+i,{stroke:i===S.selected?'#dfc483':'#6f817a','stroke-width':i===S.selected?2:1});set('spare'+i,{visibility:i===S.selected&&S.location!=='tray'?'hidden':'visible'});});
+ const time=S.phase==='fall'&&S.timing?S.elapsed+S.flight.t:S.shown;
+ set('needle',{transform:`rotate(${(time%1)*360} 150 158)`});set('subNeedle',{transform:`rotate(${(Math.floor(time)%60)*6} 150 213)`});$('rig').dataset.reading=fmt(Physics.quantize(time),2);$('rig').dataset.phase=S.phase;
+ $('status').textContent=S.message||(!S.p1?'Замкните П₁, затем поднесите выбранный шарик к электромагниту.':!S.p2?'Восстановите контакт П₂.':S.location==='held'?'Разомкните П₁ для запуска опыта.': 'Выберите шарик на лотке или нажмите на электромагнит.');
+ if(S.phase!=='fall')$('accessibleMeasure').textContent=`Высота ${fmt(h,2)} м; показание секундомера ${fmt(S.shown,2)} с.`;
+}
+// 5. Система измерений и обработчики. Отсчёт запускается при размыкании П1,
+// останавливается в момент размыкания П2. При отсутствии сброса ЭС суммирует интервалы.
+function notify(msg){S.message=msg;render()}
+function attach(i=S.selected){if(S.phase==='fall')return;if(!S.p1){if(S.location==='held')return;S.selected=i;S.location='tray';notify('Шарик выбран. Замкните П₁, затем нажмите на шарик или магнит.');return;}S.selected=i;S.location='held';S.phase='idle';notify(!S.p2?'Шарик удерживается. Замкните П₂ перед опытом.':S.shown!==0?'Шарик удерживается. Сбросьте секундомер перед новым измерением.':'Шарик удерживается электромагнитом. Разомкните П₁.');}
+function switch1(){if(S.phase==='fall')return;if(!S.p1){S.p1=true;notify(S.location==='caught'?'Магнит включён. Нажмите на шарик в ловушке или выберите другой.':'Магнит включён. Поднесите шарик.');}else{S.p1=false;if(S.location==='held')startFlight();else notify('Электромагнит отключён. Шарик не был подвешен.');}}
+function switch2(){if(S.phase==='fall')return;S.p2=!S.p2;notify(S.p2?'Контакт П₂ восстановлен.':'Контакт П₂ разомкнут: секундомер не запустится.');}
+function resetTimer(){if(S.phase==='fall')return;S.elapsed=0;S.shown=0;notify('Секундомер установлен на нуль.');}
+function startFlight(){const h=Physics.height(S.top,S.bottom);S.flight={h,duration:Physics.duration(h),start:performance.now(),t:0};S.location='fall';S.phase='fall';S.timing=S.p2;S.elapsed=S.shown;S.message='Падение шарика…';render();raf=requestAnimationFrame(frame);}
+function frame(now){if(S.phase!=='fall')return;const f=S.flight;f.t=Math.min(f.duration,Math.max(0,(now-f.start)/1000));if(f.t>=f.duration){if(S.timing){S.elapsed=Physics.quantize(S.elapsed+f.duration);S.shown=S.elapsed;}const measured=S.timing;S.timing=false;S.p2=false;S.location='caught';S.phase='done';S.message=measured?'Шарик в ловушке. Контакт П₂ разомкнут. Считайте показание секундомера.':'Шарик в ловушке. Секундомер не запустился: П₂ был разомкнут.';render();return;}render();raf=requestAnimationFrame(frame);}
+function resetAll(){cancelAnimationFrame(raf);S=initial();drag=null;render();}
+// 6. Прямое перемещение обеих обойм. Шаг 1 см; минимальный зазор 5 см.
+function svgPoint(e){const p=svg.createSVGPoint();p.x=e.clientX;p.y=e.clientY;return p.matrixTransform(svg.getScreenCTM().inverse());}
+function move(which,v){if(S.phase==='fall')return;const value=Math.round(v);if(which==='top')S.top=Math.max(S.bottom+5,Math.min(100,value));else S.bottom=Math.min(S.top-5,Math.max(5,value));S.message='';render();}
+function dragStart(e,which){if(S.phase==='fall'||e.button>0||e.target.closest('#flap'))return;e.preventDefault();const p=svgPoint(e);drag={which,id:e.pointerId,y:p.y,base:S[which]};e.currentTarget.setPointerCapture(e.pointerId);}
+function dragMove(e){if(!drag||drag.id!==e.pointerId)return;const p=svgPoint(e);move(drag.which,drag.base+(drag.y-p.y)*100/Physics.scale);}
+function dragEnd(e){if(drag&&drag.id===e.pointerId)drag=null;}
+function action(id,fn){const el=$(id);el.addEventListener('click',e=>{e.stopPropagation();fn();});el.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();e.stopPropagation();fn();}});}
+function init(){build();action('switch1',switch1);action('switch2',switch2);action('flap',switch2);action('resetTimer',resetTimer);action('magTarget',()=>attach());action('fallBall',()=>attach());spheres.forEach((_,i)=>action('sphere'+i,()=>attach(i)));$('resetAll').addEventListener('click',resetAll);
+ for(const [id,which]of [['upper','top'],['lower','bottom']]){const e=$(id);e.addEventListener('pointerdown',x=>dragStart(x,which));e.addEventListener('pointermove',dragMove);e.addEventListener('pointerup',dragEnd);e.addEventListener('pointercancel',dragEnd);e.addEventListener('lostpointercapture',dragEnd);e.addEventListener('keydown',x=>{if(x.target!==e)return;if(['ArrowUp','ArrowDown','PageUp','PageDown','Home','End'].includes(x.key)){x.preventDefault();let v=S[which];if(x.key==='Home')v=0;else if(x.key==='End')v=110;else v+=x.key==='ArrowUp'?1:x.key==='ArrowDown'?-1:x.key==='PageUp'?10:-10;move(which,v);}});}
+ render();}
+init();
+</script></body></html>

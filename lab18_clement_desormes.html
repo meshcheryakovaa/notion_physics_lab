@@ -1,0 +1,154 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Работа № 18 — Прибор Клемана — Дезорма</title>
+<style>
+:root{color-scheme:light;--ink:#283c42;--muted:#607276;--line:#c8d1d0;--accent:#175e64;background:#e8edeb;font:15px system-ui,-apple-system,'Segoe UI',sans-serif}*{box-sizing:border-box}body{margin:0;color:var(--ink)}main{max-width:1500px;margin:auto;padding:20px clamp(12px,3vw,40px) 18px}header{display:flex;align-items:center;gap:14px;flex-wrap:wrap;margin-bottom:14px}.num{font-size:12px;letter-spacing:.12em;font-weight:700;color:var(--accent);border:1px solid #9db8b5;padding:8px 10px;border-radius:4px}h1{font-size:clamp(17px,2.1vw,25px);font-weight:620;letter-spacing:-.02em;margin:0}header small{margin-left:auto;color:var(--muted);font-size:13px}.stage{border:1px solid #b7c5c2;border-radius:10px;overflow:hidden;background:#e8eeed;box-shadow:0 10px 30px #213c3b13}.viewport{overflow-x:auto;overscroll-behavior-x:contain}svg{width:100%;height:auto;display:block;min-width:690px;user-select:none;-webkit-user-select:none}svg text{font-family:system-ui,-apple-system,'Segoe UI',sans-serif}.hot{cursor:pointer;touch-action:none;outline:none}.hot:focus-visible .focus,.hot:hover .focus{stroke:#17858a;stroke-width:2;stroke-dasharray:5 4;opacity:1}.focus{fill:none;stroke:transparent;opacity:0;pointer-events:none}.label{font-size:16px;font-weight:600;fill:#344c51}.sub{font-size:12px;fill:#5e7376}.leader{fill:none;stroke:#718785;stroke-width:1.2;stroke-dasharray:3 3}.tiny{font-size:10px;fill:#485c5d}.pipe{fill:none;stroke-linecap:round;stroke-linejoin:round}.toolbar{display:flex;align-items:center;gap:12px;flex-wrap:wrap;padding:12px 16px;background:#fbfcfa;border-top:1px solid #c5d1ce}.status{display:flex;align-items:center;gap:9px;min-width:230px;flex:1;font-size:13px}.dot{width:9px;height:9px;border-radius:50%;background:#78918d;flex:none}.dot.open{background:#b97831}.clock{font-variant-numeric:tabular-nums;font-size:14px;color:#425b5f;white-space:nowrap}button{font:inherit;font-size:13px;cursor:pointer;border:1px solid #c2ceca;background:#fff;color:#2c484b;padding:8px 12px;border-radius:5px;min-height:36px}button:hover{background:#e8f0ed}button:focus-visible{outline:2px solid #1c797d;outline-offset:2px}button[aria-pressed=true]{background:#205e62;color:#fff;border-color:#205e62}button:disabled{opacity:.42;cursor:not-allowed}.speed{display:flex;align-items:center;gap:4px}.speed>span{font-size:12px;color:#617478;margin-right:4px}.foot{margin:10px 2px 0;color:#627476;font-size:12px;display:flex;gap:8px 20px;justify-content:space-between;flex-wrap:wrap}.screen-reader{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}@media(max-width:700px){main{padding:10px 8px}header small{margin-left:0} .toolbar{gap:8px;padding:10px}.status{flex-basis:100%}.foot{font-size:11px}}
+</style>
+</head>
+<body><main>
+<header><span class="num">РАБОТА 18</span><h1>Определение отношения теплоёмкостей газа</h1><small>Метод Клемана — Дезорма</small></header>
+<section class="stage" aria-label="Виртуальная лабораторная установка">
+<div class="viewport"><svg id="rig" viewBox="0 0 1200 700" xmlns="http://www.w3.org/2000/svg" aria-label="Баллон с воздухом, спиртовой манометр, выпускной кран и ручной насос">
+<defs>
+ <linearGradient id="wall" x2="0" y2="1"><stop stop-color="#f1f5f3"/><stop offset="1" stop-color="#dce6e3"/></linearGradient>
+ <linearGradient id="bench" x2="0" y2="1"><stop stop-color="#cbd7d1"/><stop offset=".12" stop-color="#d8e0d9"/><stop offset="1" stop-color="#b1c0b9"/></linearGradient>
+ <linearGradient id="metal"><stop stop-color="#657573"/><stop offset=".16" stop-color="#d7dfdc"/><stop offset=".38" stop-color="#f3f5ef"/><stop offset=".62" stop-color="#a9b5b1"/><stop offset=".83" stop-color="#e4e9e4"/><stop offset="1" stop-color="#647775"/></linearGradient>
+ <linearGradient id="darkmetal"><stop stop-color="#263b3b"/><stop offset=".27" stop-color="#5e7572"/><stop offset=".51" stop-color="#91a39f"/><stop offset=".72" stop-color="#45605e"/><stop offset="1" stop-color="#243a3a"/></linearGradient>
+ <linearGradient id="brass"><stop stop-color="#786441"/><stop offset=".22" stop-color="#d9c18c"/><stop offset=".45" stop-color="#f4dfae"/><stop offset=".72" stop-color="#b29a65"/><stop offset="1" stop-color="#766644"/></linearGradient>
+ <linearGradient id="rubber"><stop stop-color="#263634"/><stop offset=".35" stop-color="#687b75"/><stop offset=".6" stop-color="#445751"/><stop offset="1" stop-color="#223532"/></linearGradient>
+ <linearGradient id="board" x2="1" y2="1"><stop stop-color="#eef2e8"/><stop offset="1" stop-color="#d3ddce"/></linearGradient>
+ <linearGradient id="scale"><stop stop-color="#e1e3d7"/><stop offset=".5" stop-color="#fffdf2"/><stop offset="1" stop-color="#d6dbcd"/></linearGradient>
+ <linearGradient id="spirit"><stop stop-color="#932936"/><stop offset=".25" stop-color="#e25b5b"/><stop offset=".55" stop-color="#d1444d"/><stop offset="1" stop-color="#8d2634"/></linearGradient>
+ <radialGradient id="flask" cx="33%" cy="26%" r="78%"><stop stop-color="#fcffff" stop-opacity=".87"/><stop offset=".5" stop-color="#d8eae5" stop-opacity=".64"/><stop offset=".82" stop-color="#aecbc5" stop-opacity=".8"/><stop offset="1" stop-color="#789f99" stop-opacity=".94"/></radialGradient>
+ <linearGradient id="glass"><stop stop-color="#739c97" stop-opacity=".84"/><stop offset=".18" stop-color="#f7ffff" stop-opacity=".96"/><stop offset=".43" stop-color="#b8d7d2" stop-opacity=".35"/><stop offset=".74" stop-color="#edf9f7" stop-opacity=".64"/><stop offset="1" stop-color="#618b87" stop-opacity=".8"/></linearGradient>
+ <linearGradient id="cork"><stop stop-color="#544b3c"/><stop offset=".33" stop-color="#b49b76"/><stop offset=".65" stop-color="#c5ac83"/><stop offset="1" stop-color="#6c5a43"/></linearGradient>
+ <pattern id="texture" width="7" height="7" patternUnits="userSpaceOnUse"><path d="M0 7 7 0" stroke="#6b8780" stroke-opacity=".12" stroke-width=".6"/></pattern>
+ <pattern id="wood" width="160" height="20" patternUnits="userSpaceOnUse"><path d="M0 5 Q40 0 83 5 T160 4 M0 14 Q55 18 105 13 T160 14" stroke="#87998f" stroke-opacity=".18" fill="none"/></pattern>
+ <filter id="shadow" x="-40%" y="-30%" width="180%" height="180%"><feDropShadow dx="3" dy="5" stdDeviation="5" flood-color="#233f3b" flood-opacity=".2"/></filter>
+ <filter id="blur"><feGaussianBlur stdDeviation="7"/></filter>
+ <clipPath id="flaskclip"><path d="M609 234 L609 280 C609 296 594 309 575 322 C530 351 504 400 504 450 C504 538 572 590 660 590 C748 590 816 538 816 450 C816 400 790 351 745 322 C726 309 711 296 711 280 L711 234 Z"/></clipPath>
+</defs>
+<!-- Рабочий стол и задний план -->
+<rect width="1200" height="700" fill="url(#wall)"/><path d="M0 115H1200" stroke="#fff" opacity=".55"/><path d="M0 615H1200" stroke="#a4b9b2" stroke-width="2"/>
+<path d="M0 616H1200V700H0Z" fill="url(#bench)"/><rect y="617" width="1200" height="83" fill="url(#wood)"/><path d="M0 685H1200" stroke="#8b9e95" opacity=".6"/>
+<g fill="#526965" opacity=".19" filter="url(#blur)"><ellipse cx="259" cy="643" rx="173" ry="14"/><ellipse cx="659" cy="638" rx="192" ry="14"/><ellipse cx="1000" cy="640" rx="124" ry="13"/></g>
+<!-- Манометр M: панель, шкала, стойка -->
+<g filter="url(#shadow)"><rect x="90" y="620" width="337" height="21" rx="5" fill="url(#darkmetal)" stroke="#415653"/><rect x="113" y="602" width="291" height="19" rx="3" fill="url(#metal)" stroke="#81918a"/>
+<rect x="108" y="136" width="300" height="472" rx="10" fill="url(#board)" stroke="#8fa39a" stroke-width="1.5"/><rect x="114" y="142" width="288" height="460" rx="7" fill="none" stroke="#f8fcf5"/>
+<rect x="215" y="177" width="86" height="350" rx="2" fill="url(#scale)" stroke="#aeb9a8"/>
+<g fill="#8e9b91" stroke="#64786f"><circle cx="124" cy="153" r="4"/><circle cx="392" cy="153" r="4"/><circle cx="124" cy="591" r="4"/><circle cx="392" cy="591" r="4"/></g>
+<path d="M121 153h6m262 0h6M121 591h6m262 0h6" stroke="#e9eee7"/>
+</g>
+<text x="258" y="164" text-anchor="middle" class="tiny" font-weight="700" letter-spacing="1.4">МАНОМЕТР M</text>
+<g id="ticks"></g><text x="258" y="538" text-anchor="middle" class="tiny">мм</text>
+<path d="M181 170V518 C181 620 335 620 335 518 V170 Q335 158 347 158 H598 Q615 158 615 175 V257" class="pipe" stroke="#628680" stroke-width="17"/>
+<path d="M181 170V518 C181 620 335 620 335 518 V170 Q335 158 347 158 H598 Q615 158 615 175 V257" class="pipe" stroke="#e2f2ef" stroke-width="13"/>
+<path d="M181 170V518 C181 620 335 620 335 518 V170 Q335 158 347 158 H598 Q615 158 615 175 V257" class="pipe" stroke="#aecbc4" stroke-width="8" opacity=".65"/>
+<path id="liquid" style="stroke-linecap:butt" class="pipe" stroke="url(#spirit)" stroke-width="10" stroke-linecap="butt"/>
+<path id="liquidHighlight" style="stroke-linecap:butt" class="pipe" stroke="#ffb1a1" stroke-width="2" stroke-linecap="butt" opacity=".56"/>
+<path d="M176 170V518 C176 626 330 626 330 518 V170 Q330 153 347 153 H598 Q620 153 620 175 V250" class="pipe" stroke="#fff" stroke-width="2" opacity=".8"/>
+<ellipse cx="181" cy="170" rx="8.5" ry="3.5" fill="#d5e9e4" stroke="#668f88"/><ellipse cx="181" cy="170" rx="5" ry="2" fill="#9fbab4"/>
+<g fill="url(#metal)" stroke="#82958e"><rect x="164" y="205" width="34" height="11" rx="3"/><rect x="318" y="205" width="34" height="11" rx="3"/><rect x="164" y="502" width="34" height="11" rx="3"/><rect x="318" y="502" width="34" height="11" rx="3"/></g>
+<g id="menisci" stroke="#7c2430" stroke-width="1.3" fill="none"><path id="menL"/><path id="menR"/></g>
+<text x="181" y="121" text-anchor="middle" class="sub">К атмосфере</text><path d="M181 127v25" class="leader"/>
+<text x="258" y="581" text-anchor="middle" class="tiny" font-weight="600" letter-spacing="1">СПИРТ</text>
+<!-- Баллон A и теплоизоляционная оболочка (условный разрез) -->
+<g filter="url(#shadow)"><path d="M527 589 Q516 608 516 622 H804 Q804 608 793 589Z" fill="url(#darkmetal)" stroke="#415954"/><rect x="493" y="621" width="334" height="17" rx="4" fill="url(#metal)" stroke="#718a80"/>
+<path d="M609 234 L609 280 C609 296 594 309 575 322 C530 351 504 400 504 450 C504 538 572 590 660 590 C748 590 816 538 816 450 C816 400 790 351 745 322 C726 309 711 296 711 280 L711 234 Z" fill="url(#flask)" stroke="#648c85" stroke-width="3"/>
+<path d="M604 281C604 302 585 310 568 324C522 355 497 401 497 451C497 542 569 598 660 598C751 598 823 542 823 451C823 401 798 355 752 324C735 310 716 302 716 281" fill="none" stroke="#96aaa1" stroke-width="9" opacity=".74"/>
+<path d="M604 281C604 302 585 310 568 324C522 355 497 401 497 451C497 542 569 598 660 598C751 598 823 542 823 451C823 401 798 355 752 324C735 310 716 302 716 281" fill="none" stroke="url(#texture)" stroke-width="10"/>
+<g clip-path="url(#flaskclip)"><path d="M551 393Q527 446 551 497" fill="none" stroke="#fff" stroke-width="15" stroke-linecap="round" opacity=".6"/><path d="M565 376Q550 396 545 414" fill="none" stroke="#fff" stroke-width="4" stroke-linecap="round" opacity=".85"/><path d="M772 419Q801 508 724 557" fill="none" stroke="#f9ffff" stroke-width="5" stroke-linecap="round" opacity=".65"/><ellipse cx="665" cy="560" rx="86" ry="14" fill="#749f97" opacity=".12"/></g>
+<rect x="599" y="225" width="122" height="19" rx="6" fill="url(#glass)" stroke="#658a84"/><path d="M608 224L614 203H705L713 224V246H608Z" fill="url(#cork)" stroke="#6b5942"/><path d="M615 209H705" stroke="#e6d3ac" opacity=".65"/>
+</g>
+<!-- Трубки проходят сквозь пробку -->
+<path d="M615 177V270" class="pipe" stroke="#6b8f89" stroke-width="15"/><path d="M615 177V270" class="pipe" stroke="#d7ebe5" stroke-width="10"/><path d="M611 177V270" stroke="#fff" stroke-width="1.6" opacity=".8"/>
+<path d="M680 95V275" class="pipe" stroke="#60847f" stroke-width="17"/><path d="M680 95V275" class="pipe" stroke="#d7ebe6" stroke-width="12"/><path d="M676 95V275" stroke="#fff" stroke-width="2" opacity=".8"/>
+<ellipse cx="680" cy="94" rx="8.5" ry="3.5" fill="#d3e8e2" stroke="#628580"/><ellipse cx="680" cy="94" rx="5" ry="2" fill="#96b5ae"/>
+<ellipse cx="680" cy="275" rx="8" ry="3" fill="#adcac2" stroke="#698f88"/><ellipse cx="615" cy="270" rx="7" ry="3" fill="#adcac2" stroke="#698f88"/>
+<!-- Боковой отвод к насосу; мягкий шланг -->
+<path d="M680 186H737" class="pipe" stroke="#668b84" stroke-width="18"/><path d="M680 186H737" class="pipe" stroke="#e1f1ea" stroke-width="12"/><path d="M689 182H735" stroke="#fff" stroke-width="2" opacity=".7"/>
+<path d="M745 186 C860 181 900 217 900 329 S897 535 956 547" class="pipe" stroke="#324943" stroke-width="20"/><path d="M745 186 C860 181 900 217 900 329 S897 535 956 547" class="pipe" stroke="#586f65" stroke-width="14"/><path d="M745 181 C860 176 894 217 894 329 S891 535 956 542" class="pipe" stroke="#9aac9e" stroke-width="3" opacity=".7"/>
+<rect x="731" y="174" width="23" height="24" rx="3" fill="url(#metal)" stroke="#617871"/><path d="M736 174v24m12-24v24" stroke="#788c80"/>
+<!-- Кран K: поворотная рукоятка на корпусе -->
+<g id="valve" class="hot" role="button" tabindex="0" aria-label="Открыть выпускной кран" aria-pressed="false">
+<title>Нажмите, чтобы открыть или закрыть кран K</title><rect x="633" y="100" width="109" height="70" rx="8" fill="transparent"/>
+<rect class="focus" x="635" y="102" width="105" height="66" rx="8"/>
+<rect x="666" y="116" width="28" height="46" rx="6" fill="url(#brass)" stroke="#746745"/>
+<rect x="657" y="125" width="46" height="28" rx="12" fill="url(#brass)" stroke="#746745" stroke-width="1.5"/>
+<circle cx="680" cy="139" r="14" fill="url(#metal)" stroke="#627671"/>
+<g id="valveHandle" transform="rotate(0 680 139)"><rect x="642" y="131" width="76" height="16" rx="6" fill="url(#darkmetal)" stroke="#263e3a"/><rect x="647" y="133" width="25" height="4" rx="2" fill="#acb9b2" opacity=".6"/><circle cx="680" cy="139" r="6" fill="url(#brass)" stroke="#796b4a"/><path d="M677 139h6" stroke="#6c674e"/></g>
+</g>
+<path d="M741 124H781" class="leader"/><text x="789" y="120" class="label">Кран K</text><text id="valveText" x="789" y="139" class="sub">Закрыт</text>
+<g id="airflow" opacity="0" fill="none" stroke="#6d9d9a" stroke-width="1.5" stroke-linecap="round"><path d="M669 77Q663 62 670 49M680 78V46M691 77Q697 62 690 49"/><path d="M676 51l4-7 4 7"/></g>
+<!-- Маркировка баллона -->
+<g><rect x="609" y="424" width="102" height="66" rx="4" fill="#edf2e8" fill-opacity=".85" stroke="#a4b4a8"/><text x="660" y="447" text-anchor="middle" class="label" font-size="18">A</text><text x="660" y="464" text-anchor="middle" class="tiny" letter-spacing="1.1">ВОЗДУХ</text><text x="660" y="480" text-anchor="middle" class="tiny">3 л</text></g>
+<text x="660" y="370" text-anchor="middle" class="label">Баллон A</text><text x="660" y="388" text-anchor="middle" class="sub">Теплоизолированный</text>
+<!-- Ручной поршневой насос -->
+<g filter="url(#shadow)"><rect x="914" y="617" width="180" height="22" rx="5" fill="url(#darkmetal)" stroke="#384d48"/><path d="M948 617V596H1060V617Z" fill="url(#metal)" stroke="#667c72"/>
+<rect x="967" y="327" width="75" height="270" rx="11" fill="url(#darkmetal)" stroke="#435b54" stroke-width="1.5"/>
+<rect x="975" y="342" width="59" height="237" rx="6" fill="url(#metal)" stroke="#71877d"/><path d="M984 350V568" stroke="#fff" opacity=".8" stroke-width="3"/>
+<rect x="960" y="321" width="89" height="26" rx="6" fill="url(#metal)" stroke="#6b7e75"/>
+<rect x="964" y="576" width="82" height="24" rx="5" fill="url(#darkmetal)" stroke="#495f56"/>
+<rect x="946" y="535" width="29" height="23" rx="3" fill="url(#brass)" stroke="#776747"/><path d="M951 535v23m10-23v23" stroke="#8b7954"/>
+<rect x="982" y="423" width="45" height="81" rx="3" fill="#e6ece2" stroke="#a1b0a4"/><text x="1004" y="443" text-anchor="middle" class="tiny" font-weight="700">НАСОС</text><path d="M992 449h24" stroke="#a2b3aa"/><text x="1004" y="466" text-anchor="middle" class="tiny">8 мл</text><text x="1004" y="481" text-anchor="middle" class="tiny">за ход</text>
+</g>
+<g id="pump" class="hot" role="button" tabindex="0" aria-label="Накачать воздух одним ходом насоса"><title>Нажмите на рукоятку или потяните её вниз</title><rect x="917" y="183" width="176" height="163" rx="10" fill="transparent"/><rect class="focus" x="920" y="188" width="169" height="151" rx="10"/>
+<g id="pumpMoving"><rect id="rod" x="994" y="232" width="20" height="101" rx="5" fill="url(#metal)" stroke="#74877d"/><path id="rodShine" d="M999 236v93" stroke="#f8fcf8" stroke-width="2.5"/>
+<rect x="927" y="205" width="155" height="30" rx="12" fill="url(#rubber)" stroke="#283f39" stroke-width="1.5"/>
+<rect x="980" y="209" width="49" height="22" rx="5" fill="url(#metal)" stroke="#66796e"/>
+<g stroke="#152f29" stroke-opacity=".62" stroke-width="2"><path d="M936 211v18m6-18v18m6-18v18m6-18v18m6-18v18m6-18v18m6-18v18m65-18v18m6-18v18m6-18v18m6-18v18m6-18v18m6-18v18m6-18v18"/></g><path d="M938 209h31m65 0h35" stroke="#a1b2a7" opacity=".6"/></g></g>
+<text x="1004" y="172" text-anchor="middle" class="label">Ручной насос</text><text x="1004" y="188" text-anchor="middle" class="sub">Нажмите на рукоятку</text>
+<text x="1004" y="658" text-anchor="middle" class="tiny" letter-spacing=".7">ПОРШНЕВОЙ</text>
+<!-- Назначение трубок и ненавязчивая маркировка -->
+<text x="478" y="145" class="sub" text-anchor="middle">К манометру</text><text x="815" y="174" class="sub" text-anchor="middle">К насосу</text>
+<g transform="translate(34 35)"><rect width="167" height="38" rx="4" fill="#f8faf5" stroke="#b6c8c0"/><text x="12" y="15" class="tiny" letter-spacing=".7">ТЕМПЕРАТУРА СРЕДЫ</text><text x="12" y="30" class="label" font-size="13">20,0 °C</text></g>
+</svg></div>
+<div class="toolbar"><div class="status"><span class="dot" id="dot"></span><span id="status" role="status" aria-live="polite">Кран закрыт · установка в равновесии</span></div><div class="clock" title="Время эксперимента">Время <strong id="clock">00:00</strong></div><div class="speed" aria-label="Скорость модельного времени"><span>Время:</span><button data-speed="1" aria-pressed="true">×1</button><button data-speed="10" aria-pressed="false">×10</button><button data-speed="30" aria-pressed="false">×30</button></div><button id="reset">Сброс</button></div>
+</section><div class="foot"><span>Управление: рукоятка насоса и кран K. Отсчёт — разность уровней в коленах манометра.</span><span>×1 — реальное модельное время; ускорение доступно при закрытом кране.</span></div>
+</main>
+<script>
+'use strict';
+// 1. Физико-математическая модель. Воздух — идеальный двухатомный газ.
+// Жёсткий баллон; постоянные теплоёмкости; идеализированное смешение при
+// нагнетании (входящая энтальпия), адиабатическое истечение из хорошо
+// перемешанного объёма с последующей тепловой релаксацией. Открытый кран
+// аппроксимируется быстрым экспоненциальным выравниванием давления.
+// Размеры, давление атмосферы, плотность спирта, рабочий ход насоса и
+// постоянная теплообмена — принятые параметры модели, не паспортные данные.
+const C=Object.freeze({R:8.314462618,gamma:1.4,H:101325,T0:293.15,V:0.003,rho:790,g:9.80665,stroke:8e-6,tau:34,ventTau:0.085,maxHeight:190,mmPx:1.55});
+const Physics={
+ pressure(s){return s.n*C.R*s.T/C.V},
+ height(s){return (this.pressure(s)-C.H)/(C.rho*C.g)*1000},
+ pump(s){if(s.open)return 'open';const dn=C.H*C.stroke/(C.R*C.T0);const n=s.n+dn;const T=(s.n*s.T+C.gamma*dn*C.T0)/n;const h=(n*C.R*T/C.V-C.H)/(C.rho*C.g)*1000;if(h>C.maxHeight)return 'limit';s.n=n;s.T=T;return 'ok'},
+ evolve(s,dt){if(s.open){const p=this.pressure(s);let q=C.H+(p-C.H)*Math.exp(-dt/C.ventTau);if(Math.abs(q-C.H)<0.02)q=C.H;if(q<p){s.T*=Math.pow(q/p,(C.gamma-1)/C.gamma);s.n=q*C.V/(C.R*s.T)}else if(q>p){ // При небольшом разрежении впускается комнатный воздух; энергетический баланс.
+ const d=(q-p)*C.V/(C.gamma*C.R*C.T0);s.T=(s.n*s.T+C.gamma*d*C.T0)/(s.n+d);s.n+=d;
+ }}s.T=C.T0+(s.T-C.T0)*Math.exp(-dt/C.tau);s.time+=dt;},
+ newState(){return {n:C.H*C.V/(C.R*C.T0),T:C.T0,open:false,time:0,speed:1,hShown:0,pumpStart:null,notice:'',noticeUntil:0}}
+};
+// 2. Состояние и графическая модель — единое состояние для всех приборов.
+let s=Physics.newState();const $=id=>document.getElementById(id);const NS='http://www.w3.org/2000/svg';const zero=352;
+function make(tag,attrs,parent){const el=document.createElementNS(NS,tag);for(const [k,v] of Object.entries(attrs))el.setAttribute(k,v);parent.appendChild(el);return el;}
+for(let v=-100;v<=100;v+=1){const y=zero-v*C.mmPx;const major=v%20===0;const len=major?14:v%10===0?10:v%5===0?7:3;for(const x of [216,300])make('line',{x1:x,x2:x+(x===216?len:-len),y1:y,y2:y,stroke:v===0?'#2a7675':'#687b70','stroke-width':v===0?1.6:major?1.05:v%5===0?.8:.45},$('ticks'));if(major){const t=make('text',{x:258,y:y+3.5,'text-anchor':'middle','font-size':11,fill:v===0?'#175f62':'#45594f','font-weight':v===0?'700':'400'},$('ticks'));t.textContent=v>0?'+'+v:String(v).replace('-','−')}}
+// 3. Измерительная система. Разность уровней h = Δp/(ρg); одинаковые
+// диаметры колен, поэтому каждое смещается на h/2. Динамика менисков
+// аппроксимирована инерционным измерительным откликом первого порядка.
+function drawManometer(){const d=s.hShown*C.mmPx/2;const l=zero-d,r=zero+d;const path=(a,b)=>`M${181+a} ${l} V518 C${181+a} 620 ${335+b} 620 ${335+b} 518 V${r}`;$('liquid').setAttribute('d',path(0,0));$('liquidHighlight').setAttribute('d',path(-2,-2));$('menL').setAttribute('d',`M176 ${l} Q181 ${l+2.6} 186 ${l}`);$('menR').setAttribute('d',`M330 ${r} Q335 ${r+2.6} 340 ${r}`);}
+// 4. Обработчики действий пользователя.
+function movePump(d){$('pumpMoving').setAttribute('transform',`translate(0 ${d})`);$('rod').setAttribute('height',101-d);$('rodShine').setAttribute('d',`M999 236v${93-d}`)}
+let drag=null;function say(text){s.notice=text;s.noticeUntil=performance.now()+2200;}
+function changeSpeed(speed){s.speed=s.open?1:speed;for(const b of document.querySelectorAll('[data-speed]')){b.disabled=s.open&&Number(b.dataset.speed)!==1;b.setAttribute('aria-pressed',String(Number(b.dataset.speed)===s.speed))}}
+function toggleValve(){s.open=!s.open;s.notice='';if(s.open)changeSpeed(1);else changeSpeed(s.speed);$('valveHandle').setAttribute('transform',`rotate(${s.open?90:0} 680 139)`);$('valve').setAttribute('aria-pressed',String(s.open));$('valve').setAttribute('aria-label',s.open?'Закрыть выпускной кран':'Открыть выпускной кран');$('valveText').textContent=s.open?'Открыт':'Закрыт';render(performance.now());}
+function pumpStroke(){if(s.pumpStart!==null)return;const result=Physics.pump(s);if(result==='open'){say('Закройте кран перед накачиванием');return}if(result==='limit'){say('Достигнут рабочий предел манометра');return}s.pumpStart=performance.now();s.notice='';}
+function keyboard(el,fn){el.addEventListener('keydown',e=>{if(e.key===' '||e.key==='Enter'){e.preventDefault();if(!e.repeat)fn()}})}
+$('valve').addEventListener('click',toggleValve);keyboard($('valve'),toggleValve);
+const pump=$('pump');pump.addEventListener('pointerdown',e=>{if(e.button!==0||s.pumpStart!==null)return;e.preventDefault();pump.focus({preventScroll:true});pump.setPointerCapture(e.pointerId);drag={id:e.pointerId,y:e.clientY,d:0};});pump.addEventListener('pointermove',e=>{if(!drag||drag.id!==e.pointerId)return;const scale=$('rig').getBoundingClientRect().width/1200;drag.d=Math.max(0,Math.min(62,(e.clientY-drag.y)/scale));movePump(drag.d)});pump.addEventListener('pointerup',e=>{if(!drag||drag.id!==e.pointerId)return;drag=null;movePump(0);pumpStroke()});pump.addEventListener('pointercancel',()=>{drag=null;movePump(0)});pump.addEventListener('click',e=>{if(e.detail===0&&!drag)pumpStroke()});keyboard(pump,pumpStroke);
+for(const b of document.querySelectorAll('[data-speed]'))b.addEventListener('click',()=>changeSpeed(Number(b.dataset.speed)));
+// 5. Обновление визуального представления.
+function render(now){drawManometer();$('airflow').setAttribute('opacity',s.open?Math.min(.9,Math.abs(Physics.height(s))/15):0);$('dot').classList.toggle('open',s.open);let label;if(now<s.noticeUntil&&s.notice)label=s.notice;else if(s.open)label=Math.abs(s.hShown)<1?'Кран открыт · уровни практически равны':'Кран открыт · выравнивание давления';else if(Math.abs(s.T-C.T0)>.035)label='Кран закрыт · тепловое выравнивание';else label='Кран закрыт · тепловое равновесие';if($('status').textContent!==label)$('status').textContent=label;const sec=Math.floor(s.time);$('clock').textContent=String(Math.floor(sec/60)).padStart(2,'0')+':'+String(sec%60).padStart(2,'0');if(s.pumpStart!==null){const t=(now-s.pumpStart)/380;if(t>=1){s.pumpStart=null;movePump(0)}else movePump(64*Math.sin(Math.PI*t))}}
+// 6. Инициализация, сброс и интегрирование по времени. При ускорении
+// сохраняется устойчивый шаг интегрирования, а кран всегда работает ×1.
+function reset(){s=Physics.newState();drag=null;movePump(0);$('valveHandle').setAttribute('transform','rotate(0 680 139)');$('valve').setAttribute('aria-pressed','false');$('valve').setAttribute('aria-label','Открыть выпускной кран');$('valveText').textContent='Закрыт';changeSpeed(1);render(performance.now());}
+$('reset').addEventListener('click',reset);let previous=performance.now();function frame(now){const dt=Math.max(0,Math.min((now-previous)/1000,.1))*s.speed;previous=now;let remain=dt;while(remain>0){const step=Math.min(remain,.025);Physics.evolve(s,step);remain-=step}const target=Physics.height(s);s.hShown=target+(s.hShown-target)*Math.exp(-dt/.105);render(now);requestAnimationFrame(frame)}reset();requestAnimationFrame(frame);
+</script></body></html>
