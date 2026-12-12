@@ -6,9 +6,99 @@
 <style>
 :root{color-scheme:light;--ink:#29343a;--muted:#66747a;--line:#cbd2d2;--paper:#f0f2f1;--accent:#256866}*{box-sizing:border-box}body{margin:0;background:#e7ebea;color:var(--ink);font:15px/1.45 system-ui,-apple-system,"Segoe UI",sans-serif}main{max-width:1450px;margin:auto;padding:20px 24px 24px}header{display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap;margin:0 0 15px}.eyebrow{font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:#627377;font-weight:650}h1{font-size:clamp(20px,3vw,30px);margin:2px 0 0;font-weight:650;letter-spacing:-.035em}.tools{display:flex;align-items:center;gap:9px;flex-wrap:wrap}.tools span{color:var(--muted);font-size:12px}.segments{display:flex;background:#dce2e1;padding:3px;border-radius:8px;gap:2px}button{font:inherit;color:inherit;cursor:pointer;border:1px solid #bec9c8;background:#f7f9f8;border-radius:7px;padding:7px 12px;font-size:13px;font-weight:600}button:hover{background:white}button:focus-visible,[tabindex]:focus-visible{outline:3px solid #278c87;outline-offset:3px}.segments button{border:0;background:transparent;padding:5px 10px}.segments button[aria-pressed=true]{background:white;box-shadow:0 1px 3px #344b4b22;color:#215b58}.reset{margin-left:3px}.workspace{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:12px;align-items:stretch}.panel{background:#f8faf9;border:1px solid #c9d1d0;border-radius:13px;overflow:hidden;position:relative;min-width:0}.panelhead{display:flex;align-items:baseline;justify-content:space-between;padding:15px 18px 0;gap:8px}.panelhead b{font-size:13px;font-weight:650;letter-spacing:.02em}.panelhead span{font-size:11px;color:var(--muted);text-align:right}.top svg,.side svg,.instruments svg{display:block;width:100%;height:auto}.right{display:grid;grid-template-rows:auto 1fr;gap:12px;min-width:0}.instruments{display:flex;flex-direction:column;justify-content:center}.reading{font-size:11px;font-variant-numeric:tabular-nums;color:#4f6266;font-weight:650;white-space:nowrap}.note{font-size:12px;color:#59696d;padding:8px 18px 14px;min-height:44px}.bottomline{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-top:12px;color:#58696e;font-size:12px}.status{display:flex;gap:8px;align-items:center}.dot{width:7px;height:7px;border-radius:50%;background:#879795}.dot.on{background:#29856a;box-shadow:0 0 0 3px #29856a20}svg{font-family:system-ui,-apple-system,"Segoe UI",sans-serif;user-select:none;-webkit-user-select:none}svg text{fill:#344249}svg .engrave{font-size:9px;font-weight:600;letter-spacing:.09em}svg .tiny{font-size:9px;fill:#536266}svg .call{font-size:11px;fill:#607074}svg .leader{fill:none;stroke:#849292;stroke-width:1;stroke-dasharray:3 3}svg .drag{cursor:grab;touch-action:none}svg .drag:active{cursor:grabbing}svg .control{cursor:pointer;touch-action:manipulation}svg .control:hover .hit{stroke:#31827e;stroke-width:2}svg .drag:hover .hit{stroke:#31827e;stroke-width:2}svg .locked{cursor:not-allowed}svg .num{font-variant-numeric:tabular-nums}svg .labelLight{fill:#dce4e3}svg .displayText{fill:#243c32;font-family:ui-monospace,"SFMono-Regular",Consolas,monospace;font-variant-numeric:tabular-nums;letter-spacing:-2px}#notice{min-height:1.4em}@media(max-width:850px){main{padding:12px}.workspace{grid-template-columns:1fr}.right{grid-template-columns:1fr 1fr;grid-template-rows:auto}.panelhead{padding:12px 12px 0}.note{padding:8px 12px 12px}}@media(max-width:600px){.right{grid-template-columns:1fr}.tools{gap:6px}.panelhead span{font-size:10px}.bottomline{font-size:11px}}
 </style>
-</head>
-<body><main>
-<header><div><div class="eyebrow">Физический практикум · Работа № 7</div><h1>Изучение прецессии гироскопа</h1></div><div class="tools"><span>Темп времени</span><div class="segments" aria-label="Темп модельного времени"><button data-rate="1" aria-pressed="true">1×</button><button data-rate="2" aria-pressed="false">2×</button><button data-rate="10" aria-pressed="false">10×</button></div><button class="reset" id="reset">Сброс установки</button></div></header>
+<meta name="theme-color" content="#111c19">
+<style>
+:root{--lab-width:1450px}
+#lab-shell{color-scheme:dark;--bg:#111c19;--panel:#1b2a25;--ink:#f1f8f3;--muted:#b4c9bd;--accent:#29b671;--bright:#55db92;--line:#354c40;--divider:#41584b;--button-ink:#10271c;--field:#14221c}
+#lab-shell *{box-sizing:border-box}
+#lab-shell{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",Arial,sans-serif}
+#lab-shell a{color:inherit}#lab-shell button,#lab-shell input{font:inherit}#lab-shell button,#lab-shell a,#lab-shell input{-webkit-tap-highlight-color:transparent}
+#lab-shell a:focus-visible,#lab-shell button:focus-visible,#lab-shell input:focus-visible{outline:2px solid var(--bright);outline-offset:3px}
+#lab-shell [hidden]{display:none!important}#lab-shell .wrap{max-width:1240px;margin:auto;padding:0 24px}
+#lab-shell .top{padding-top:18px}#lab-shell .top>.wrap{padding-top:0}
+#lab-shell .header-panel{background:var(--panel);border:1px solid var(--line);border-left:4px solid var(--accent);border-radius:6px;padding:15px 20px 16px}
+#lab-shell .nav{display:flex;align-items:center;justify-content:space-between;gap:24px;padding-bottom:12px;border-bottom:1px solid var(--divider)}
+#lab-shell .brand{display:flex;align-items:center;flex-shrink:0}#lab-shell .brand svg{display:block;width:180px;height:55px;max-width:100%}#lab-shell .brand svg g{fill:#fff}
+#lab-shell .author{text-align:right;min-width:0;display:grid;gap:4px}
+#lab-shell .author-label{display:block;color:var(--muted);font-size:10px;font-weight:700;letter-spacing:1.5px}
+#lab-shell .author-name{font-size:14px;font-weight:600;line-height:1.35}
+#lab-shell .author-contacts{display:flex;flex-wrap:wrap;justify-content:flex-end;gap:4px 16px;font-size:12px}
+#lab-shell .author-contacts a{color:#b4d9c5;text-decoration:none;overflow-wrap:anywhere}#lab-shell .author-contacts a:hover{color:var(--bright);text-decoration:underline}
+#lab-shell .eyebrow{font-size:11px;letter-spacing:1.5px;text-transform:uppercase;color:var(--muted);font-weight:700}
+#lab-shell .eyebrow:before{content:"";display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--accent);margin-right:8px}
+#lab-shell h1{font-size:clamp(23px,3vw,34px);line-height:1.16;letter-spacing:-.7px;font-weight:650;margin:8px 0 10px}
+#lab-shell .stats{text-align:right;border-left:1px solid var(--divider);padding-left:20px}
+#lab-shell .stats strong{font-size:40px;line-height:1;font-weight:650;display:block;color:var(--bright);letter-spacing:-1.6px;font-variant-numeric:tabular-nums}
+#lab-shell .stats span{display:block;color:var(--muted);font-size:12px;margin-top:8px}
+#lab-shell .hero{display:flex;align-items:center;justify-content:space-between;gap:16px;padding-top:14px}
+#lab-shell h1{margin-bottom:0;font-size:clamp(22px,2.4vw,30px)}
+#lab-shell .eyebrow a{text-decoration:none;color:var(--bright)}
+#lab-shell .eyebrow a:hover{text-decoration:underline}
+#lab-shell button{flex:none;padding:9px 14px;border:1px solid var(--accent);border-radius:5px;background:var(--accent);color:var(--button-ink);font-size:13px;font-weight:650;cursor:pointer}
+#lab-shell button:hover{background:#53d18f}
+@media(max-width:700px){
+  #lab-shell .wrap{padding-inline:10px}
+  #lab-shell .top{padding-top:10px}
+  #lab-shell .header-panel{padding:12px}
+  #lab-shell .nav{flex-wrap:wrap;gap:12px}
+  #lab-shell .brand svg{width:150px;height:auto}
+  #lab-shell .author{text-align:left}
+  #lab-shell .author-contacts{justify-content:flex-start}
+  #lab-shell .hero{align-items:flex-start;gap:8px}
+  #lab-shell .stats{padding-left:10px}
+  #lab-shell .stats strong{font-size:30px}
+
+
+}
+#lab-shell .lang-switch{display:flex;justify-content:flex-end;gap:4px;margin-bottom:5px}
+#lab-shell .lang-switch button{min-width:40px;padding:4px 9px;border:1px solid var(--divider);border-radius:4px;background:var(--field);color:var(--muted);font-size:12px;font-weight:700;cursor:pointer}
+#lab-shell .lang-switch button:hover{border-color:var(--bright);color:var(--ink)}
+#lab-shell .lang-switch button[aria-pressed=true]{background:var(--accent);border-color:var(--accent);color:var(--button-ink)}
+@media(max-width:700px){#lab-shell .lang-switch{justify-content:flex-start}}
+html,body{background:#111c19!important}
+#lab-shell{display:block;text-align:left;letter-spacing:normal}
+#lab-shell .brand svg{background:none;border:none;min-width:0;min-height:0;max-height:none;box-shadow:none;padding:0;margin:0}
+#lab-shell .wrap{max-width:var(--lab-width)}
+#lab-shell h1{text-transform:none;color:#f1f8f3}
+#lab-shell .lang-switch button{height:auto;line-height:1.5;box-shadow:none}
+header.lab-controls{max-width:var(--lab-width);margin:10px auto 0;padding:10px 16px;display:flex;flex-wrap:wrap;justify-content:flex-end;align-items:center;gap:10px;background:#1b2a25;color:#f1f8f3;border:1px solid #354c40;border-radius:6px;box-shadow:none}
+header.lab-controls :is(label,small,span,div){color:#b4c9bd}
+header.lab-controls :is(.toolbar,.tools,nav,.actions){display:flex;align-items:center;gap:8px;flex-wrap:wrap;background:transparent}
+header.lab-controls :is(button,select),body :is(footer,.foot,.bar,.footer,.bottomline) button{font:600 13px/1.4 system-ui;padding:8px 12px;border:1px solid #41584b;border-radius:5px;background:#14221c;color:#f1f8f3;cursor:pointer}
+header.lab-controls :is(button.active,button[aria-pressed=true],button.selected,#reset,#resetButton),body :is(footer,.foot,.bar,.footer,.bottomline) button.active{background:#29b671;color:#10271c;border-color:#29b671}
+header.lab-controls button:hover,body :is(footer,.foot,.bar,.footer,.bottomline) button:hover{border-color:#55db92}
+body :is(footer,.foot,.bar,.footer,.bottomline,div.status,div#status,.hint,.bottom){background:#1b2a25;color:#d9ebe1;border-color:#354c40;border-radius:6px}
+body :is(footer,.foot,.footer,.bottomline,div.status,div#status,.hint){padding:10px 14px}
+body :is(footer,.foot,.bar,.footer,.bottomline,div.status,.hint,.bottom) :is(span,b,strong,small,div):not(.dot){color:#d9ebe1}
+body :is(.stage,.bench,.viewport,section.panel,section.scene,main>svg[viewBox]){border-radius:6px;border-color:#354c40;box-shadow:none}
+body main>svg[viewBox]:not([width="0"]){background:#eef1ed}
+@media(max-width:700px){header.lab-controls{margin:8px 0 0;padding:8px;justify-content:flex-start}}
+body main :is(div.toolbar,.paper-tools,.phase,.panelhead),body .bar{background:#1b2a25;color:#f1f8f3;border-color:#354c40}
+body main :is(.toolbar,.paper-tools,.phase,.panelhead) :is(span,label,small,b),body :is(.bottom,.bar) label{color:#d9ebe1}
+body :is(.toolbar,.paper-tools,.phase,.bottom,.bar,.foot,.footer,footer,.bottomline,.lab-controls) select,
+body main :is(.toolbar,.paper-tools,.phase) button{font:600 13px/1.35 system-ui;color:#f1f8f3;background:#14221c;border:1px solid #41584b;border-radius:5px;padding:7px 10px}
+body main :is(.toolbar,.paper-tools,.phase) :is(button.active,button[aria-pressed=true],#reset){background:#29b671;color:#10271c;border-color:#29b671}
+body button:disabled{opacity:.55;cursor:not-allowed}
+body :is(.toolbar,.paper-tools,.phase,.bar,.bottom,.lab-controls,.foot,footer) :is(button,select):focus-visible{outline:2px solid #55db92;outline-offset:2px}
+
+</style></head>
+<body>
+<div id="lab-shell" role="banner"><div class="top"><div class="wrap"><div class="header-panel"><div class="nav"><div class="brand"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 788 236" role="img" aria-label="Высшая Инженерная Школа">
+  <title>Высшая Инженерная Школа</title>
+  <g fill="#29B671" fill-rule="evenodd">
+    <path d="M388 57.081 L383 57.853 L367 57.953 L364 57.845 L363 57.608 L362.445 57 L362.125 55 L362.145 8 L362.293 2 L363 0.801 L380 0.567 L385 0.963 L387.796 2 L390 3.5 L392 5.576 L393.379 8 L394.387 12 L394.46 20 L393.199 25 L391.449 28 L391.827 29 L395 32.603 L396.338 36 L396.729 39 L396.74 45 L396.021 49 L394 52.867 L391.882 55 Z M70 228.033 L62 228.223 L55 227.85 L49 227.098 L44 226.001 L35 223.187 L31 221.403 L26.553 219 L22.086 216 L18.314 213 L14 208.787 L10.817 205 L8 200.763 L5.887 197 L2.817 189 L1.741 185 L0.727 178 L0.623 59 L1 53.424 L2.78 45 L5.852 37 L10 30.043 L16 22.921 L22 17.815 L28 13.987 L37 9.878 L44 7.794 L56 5.82 L71 5.78 L84.939 8 L91 9.859 L96 11.924 L101 14.599 L106.086 18 L113 24.584 L116.275 29 L119.306 34 L122.283 41 L124.08 47 L125.125 52 L125.985 60 L126.127 70 L125.734 71 L125 71.424 L93 71.409 L92.357 71 L91.952 70 L91.89 49 L91.494 44 L89.344 40 L87 37.719 L85 36.588 L81 35.63 L45 35.69 L42 36.463 L39.272 38 L37 40.251 L35.455 43 L34.589 48 L34.575 98 L34.839 101 L36 101.735 L38 101.856 L84 101.875 L85 102.029 L85.916 103 L86.115 106 L86.068 130 L85.848 131 L85 131.72 L38 131.955 L36 132.115 L34.802 133 L34.6 186 L35.501 191 L36.627 193 L38.335 195 L40 196.298 L42 197.359 L45 197.982 L80 198.13 L84 197.584 L86 196.658 L88.321 195 L90 192.897 L91.454 190 L91.9 186 L91.903 165 L92.271 163 L93 162.45 L94 162.308 L123 162.247 L125 162.443 L125.85 163 L126.133 164 L126.111 172 L125.59 178 L125 182.647 L123.197 190 L121.09 196 L119.186 200 L116.194 205 L113.161 209 L109 213.315 L104.446 217 L99 220.363 L95 222.356 L87.721 225 L83 226.228 L79 227.064 Z M222 228.022 L208.377 228 L200 227.017 L192 225.088 L182 221.1 L177 218.291 L173 215.551 L168 211.3 L164 207.009 L160.997 203 L158 197.946 L155.758 193 L153.783 187 L152.141 177 L151.935 61 L152.765 52 L154.639 44 L157.919 36 L162 29.421 L167 23.481 L173.338 18 L180 13.738 L189 9.706 L199.258 7 L208 5.77 L216 5.597 L224 5.91 L236 7.876 L242 9.649 L247.864 12 L253 14.785 L257.626 18 L261.179 21 L265 25.104 L269 30.692 L271 34.241 L273.158 39 L275.171 45 L277.018 54 L277.412 58 L277.71 69 L277.383 71 L277 71.335 L275 71.624 L245 71.519 L244 71.21 L243.565 70 L243.338 45 L242.238 42 L241 40.167 L238.841 38 L237 36.874 L232 35.621 L196 35.752 L193 36.747 L190 38.754 L188 41.178 L186.701 44 L186.215 50 L186.217 186 L186.529 189 L187.588 192 L189.907 195 L192 196.528 L194 197.525 L197 198.06 L233 197.999 L236 197.419 L239.807 195 L242.106 192 L243.289 189 L243.575 170 L243.329 133 L243 132.499 L241 132.005 L215 131.997 L214 131.485 L213.521 129 L213.502 112 L213.548 104 L214 102.256 L216 101.831 L276 101.841 L277 102.102 L277.559 103 L277.731 159 L277.447 175 L277 179.713 L275.124 189 L272.235 197 L270.232 201 L267.114 206 L263 210.953 L257 216.32 L253 219.027 L247 222.158 L239 225.157 L230.807 227 Z M382.448 25 L384.522 24 L385.444 22 L385.52 12 L385.066 10 L384 8.899 L382 8.233 L374 8.193 L372 8.507 L371.577 9 L371.295 11 L371.478 24 L372 24.788 L373 25.096 Z M427 57.063 L422 57.882 L412 57.942 L408 57.726 L406.931 57 L406.663 18 L406.86 15 L408 14.036 L414 13.948 L415 14.24 L415.604 15 L415.82 26 L416.021 27 L417 27.983 L424 28.44 L429 29.91 L431.833 32 L434.071 35 L435.256 38 L435.695 42 L435.02 49 L433.575 52 L432 53.984 L430 55.564 Z M449 57.7 L447 57.959 L442 57.724 L441.227 57 L441.023 56 L440.994 17 L441.214 15 L442.367 14 L448.467 14 L449.828 15 L450.026 16 L450.046 56 L449.846 57 Z M481 58.092 L477 58.688 L474 58.657 L471 58.203 L467.532 57 L464.541 55 L462.766 53 L461.592 51 L460.537 48 L459.912 43 L459.914 29 L460.786 23 L462 20.141 L464.565 17 L468 14.762 L471 13.759 L478 13.421 L481.764 14 L484 14.971 L486.876 17 L488.62 19 L490.661 24 L491.047 27 L490.672 28 L489 28.456 L484 28.449 L482.573 28 L481.596 23 L481 22.109 L480 21.518 L472 21.355 L470.347 22 L469.532 23 L469.174 27 L469.194 47 L469.566 49 L470 49.585 L472 50.663 L480 50.467 L481.608 49 L482.141 45 L483 43.735 L490 43.647 L491 44.612 L491.043 46 L490.375 49 L488.611 53 L487 55.005 L485 56.471 Z M532 58.002 L508 57.81 L504.754 57 L502 54.603 L500.729 52 L500.388 48 L500.393 17 L500.55 15 L501 14.352 L503 13.926 L508 13.993 L509 14.499 L509.252 15 L509.431 48 L510 49.576 L513 49.944 L518 49.698 L518.762 49 L518.982 48 L519.079 17 L519.282 15 L520 14.215 L526 13.913 L527 14.159 L527.81 15 L528.097 48 L528.326 49 L529 49.651 L530 49.872 L536 49.879 L537 49.574 L537.467 49 L537.828 15 L539 13.999 L541 13.916 L545 13.932 L546 14.244 L546.614 15 L546.762 49 L546.318 52 L544.771 55 L542 57.153 L539 57.815 Z M574 58.028 L570 58.627 L568 58.498 L564 57.419 L562 56.36 L560 54.633 L558 51.68 L557 48.466 L556.688 46 L556.902 43 L558 39.117 L560 36.255 L562 34.652 L567 32.664 L577 32.28 L578.177 32 L578.952 31 L579.074 24 L578 22.012 L577 21.407 L570 21.254 L568.053 22 L567.108 24 L566.859 27 L566 28.163 L559 28.274 L558 27.242 L558.388 24 L559.902 20 L563 16.398 L565.074 15 L568 13.799 L573 13.255 L578 13.75 L581 14.741 L583 15.909 L585 17.753 L587.011 21 L588.139 26 L588.245 48 L588.475 49 L589 49.525 L592 50.104 L592.698 51 L592.812 52 L592.813 56 L592.564 57 L592 57.523 L588 57.812 L585 57.361 L583 56.336 L581 54.071 L580 53.647 L576.32 57 Z M630 57.621 L624 57.886 L623 57.796 L622 57.162 L621.686 45 L621 43.476 L620 43.279 L618.62 44 L614.323 53 L612.94 55 L611 56.684 L609 57.504 L606 57.908 L603 57.803 L601.815 57 L601.632 52 L602 50.552 L603 50.013 L606 49.688 L607 49.022 L609.671 43 L609.578 42 L605.474 39 L603.826 37 L602.782 35 L601.767 31 L601.798 25 L602.654 22 L604.29 19 L607.844 16 L611 14.739 L617 13.94 L629 13.935 L630 14.226 L630.619 15 L630.921 22 L630.865 55 L630.614 57 Z M620.212 35 L621 34.755 L621.669 33 L621.464 23 L621 22.364 L619 21.974 L614 22.053 L612 22.689 L611.078 24 L610.698 26 L610.768 32 L611.66 34 L614 34.969 Z M386.627 49 L387.36 48 L387.663 46 L387.667 37 L387 34.482 L386 33.637 L384 33.206 L373 33.16 L372 33.43 L371.316 35 L371.243 43 L371.3 48 L371.469 49 L372 49.654 L373 49.919 L383 49.927 L385 49.747 Z M425.587 49 L426.348 48 L426.676 46 L426.67 40 L426.234 38 L425 36.713 L424 36.345 L421 36.126 L417 36.373 L416.146 37 L415.85 38 L415.8 48 L416.059 49 L417 49.747 L420 49.912 L424 49.751 Z M574.436 50 L577 48.39 L578.524 46 L579.153 43 L578.847 40 L578 39.337 L577 39.167 L572 39.122 L569 39.205 L567 39.954 L566.22 41 L565.716 43 L565.733 47 L566.328 49 L568 50.448 L569 50.688 L572 50.68 Z M395 146.005 L390 145.955 L389 145.75 L388.275 145 L387.97 143 L387.978 114 L387.776 112 L387 110.806 L384.688 115 L373.056 142 L371.48 145 L370 145.919 L369 146.003 L363 145.989 L362 145.622 L361.569 145 L361.414 92 L361.473 90 L362 88.639 L364 88.231 L368 88.224 L369 88.325 L370.207 89 L370.529 92 L370.485 119 L371 123.598 L372 122.729 L373.446 120 L387 89.196 L388 88.476 L390 88.258 L395 88.257 L396 88.379 L396.895 89 L397.186 91 L397.153 144 L396.999 145 L396 145.866 Z M728 147.067 L725 147.319 L721 146.44 L719 145.664 L716 143.579 L714.481 142 L713.491 140 L712.373 136 L712.2 133 L712.444 130 L714 126.148 L716 123.697 L718 122.199 L719 121.588 L723 120.377 L725 120.061 L733 119.958 L734 119.514 L734.308 119 L734.369 112 L734 110.971 L733 110.046 L732 109.749 L726 109.701 L724.522 110 L723.61 111 L723.262 112 L722.767 116 L722 116.549 L719 116.971 L716 116.829 L715 116.76 L713.688 116 L713.477 114 L713.744 112 L715.345 108 L717.672 105 L719 103.878 L723 101.771 L728 100.819 L733 101.199 L737 102.445 L740 104.292 L743.411 109 L744.59 116 L744.61 136 L745 137.075 L748.486 138 L748.996 139 L749.203 141 L748.964 145 L748 146.314 L745 146.746 L741 146.165 L739 145.253 L736 142.502 L733 145.131 L730 146.681 Z M416 146.004 L410 145.788 L409 145 L408.832 144 L408.763 106 L409.015 103 L410 102.169 L412 101.992 L416 102.037 L417 102.269 L417.739 103 L418.166 119 L419 119.703 L420 119.886 L426 119.952 L429 119.859 L430 119.639 L430.628 119 L431.067 103 L432 102.171 L433 101.961 L439 102.298 L439.673 103 L439.886 105 L439.96 142 L439.66 145 L439 145.704 L437 145.998 L432 145.817 L431.083 145 L430.87 131 L430.57 129 L430 128.35 L427 127.983 L420 128.079 L419 128.264 L418.22 129 L417.96 130 L417.888 144 L417.705 145 L417 145.778 Z M477 146.052 L472.965 146 L472 145.826 L470.905 145 L470.598 130 L470 128.417 L469 128.122 L468 128.247 L466.956 129 L462 140.991 L459.907 144 L458 145.239 L455 145.917 L452 145.971 L451 145.741 L450.319 145 L450.029 142 L450.251 139 L451 138.143 L454 137.854 L455.406 137 L459.261 127 L460.031 124 L459.351 121 L455.407 111 L454 110.063 L451 109.728 L450.311 109 L450.158 104 L450.333 103 L451 102.273 L453 102 L456 102.223 L458 102.814 L460 104.176 L462.01 107 L466.48 118 L468 119.675 L469 119.822 L470 119.554 L470.676 118 L470.674 104 L471 102.784 L472 102.137 L478 102.023 L479 102.388 L479.496 103 L479.729 118 L480 119.044 L481 119.772 L482 119.836 L483.369 119 L488 107.762 L488.897 106 L490.561 104 L492 102.987 L495 102.075 L498.017 102 L500 102.835 L500.13 109 L499 109.878 L496 110.209 L495 111.17 L491.759 119 L490.314 124 L495 136.817 L496 137.689 L499 138.07 L500.127 139 L500.101 145 L499 145.825 L496 145.96 L493 145.434 L490.53 144 L488.902 142 L487.933 140 L483.445 129 L483 128.442 L482 128.082 L481 128.149 L480 128.886 L479.757 130 L479.497 145 L479 145.65 Z M530 146.007 L526 146.655 L523 146.704 L519 146.022 L516.194 145 L513.285 143 L511.508 141 L509.792 138 L509.029 135 L508.739 116 L509.779 110 L512 106.369 L514 104.42 L519 101.914 L523 101.373 L526 101.411 L530 101.923 L532 102.672 L534.321 104 L536.359 106 L538.083 109 L539.043 112 L539.482 121 L539.351 125 L539 125.776 L538 126.22 L520 126.296 L519 126.438 L518 127.475 L517.935 136 L518.329 137 L520 138.47 L528 138.567 L529.883 137 L530.763 133 L532 132.404 L538 132.39 L539.135 133 L539 136.543 L537 141.193 L534 144.212 Z M578 146.008 L573 145.976 L572 145.793 L571.147 145 L570.828 130 L570.633 129 L570 128.305 L568 127.99 L561 127.962 L559 128.352 L558.328 129 L557.946 132 L557.974 144 L557.751 145 L557 145.743 L551 145.997 L550 145.786 L549.161 145 L548.916 144 L548.922 106 L549.22 103 L550 102.265 L556 101.976 L557 102.251 L557.751 103 L558.014 118 L558.312 119 L559 119.605 L561 119.909 L570 119.655 L570.683 119 L570.916 118 L571.157 103 L572 102.181 L574 101.946 L578 102.012 L579 102.274 L579.694 103 L580.024 109 L580.016 143 L579.716 145 L579 145.736 Z M611 146.173 L605 146.726 L602 146.425 L598 145.21 L594.681 143 L592.911 141 L591.72 139 L590.677 136 L590.132 131 L590.142 118 L590.261 114 L591 111.017 L592 108.404 L594.805 105 L598 102.907 L601 101.76 L608 101.424 L611 101.825 L614 102.912 L616 104.168 L618 106.289 L619.148 108 L620.239 111 L621.147 119 L621.085 124 L620.907 125 L620.179 126 L616 126.299 L601 126.259 L600 126.496 L599.527 127 L599.428 136 L600 137.384 L602 138.652 L608 138.735 L610 138.35 L611.43 137 L612 133.487 L613 132.453 L619 132.332 L620 132.475 L620.618 133 L620.779 134 L620.278 137 L619.147 140 L618 141.826 L615 144.551 Z M638 166.207 L631 166.036 L630.268 165 L630.082 164 L630.11 107 L630.41 103 L631 102.286 L632 101.991 L637 102.031 L638 102.375 L639.04 104 L640 104.394 L645 101.746 L649 101.318 L653 101.699 L656 102.995 L658 104.422 L659.324 106 L661.221 110 L661.777 116 L661.772 132 L661.382 137 L660.286 140 L658.201 143 L655.619 145 L653 146.097 L650 146.71 L646 146.557 L639.823 144 L639.31 147 L639.303 164 L639 165.452 Z M702 146.095 L697 146.419 L695 146.186 L694 145.633 L693.511 143 L693.432 130 L693 128.668 L691 128.158 L683 128.246 L682 128.414 L681.334 129 L681.062 130 L680.743 145 L680 145.904 L679 146.134 L673 146.001 L672 145.403 L671.565 144 L671.537 115 L671.672 104 L672 102.585 L673 101.998 L679 101.824 L680 102.037 L680.748 103 L681.041 118 L681.291 119 L682 119.579 L683 119.765 L692 119.653 L693.237 119 L693.604 104 L694 102.488 L695 101.844 L696 101.737 L701 101.829 L702 102.038 L702.918 103 L703.247 112 L703.267 142 L703.101 145 Z M786 146.204 L783 146.936 L779 146.602 L777.666 146 L777.08 144 L777.118 133 L776 131.838 L775 132.107 L774.34 133 L769.589 143 L767 145.543 L764 146.475 L761 146.796 L758 146.421 L757.443 146 L756.715 143 L756.79 139 L758 137.724 L762 136.8 L765.014 131 L764.408 130 L760 126.593 L757.073 121 L757.124 113 L757.678 110 L760.285 106 L763 103.878 L768 102.04 L773 101.492 L785 101.767 L786 102.112 L786.707 103 L786.887 139 L786.706 145 Z M530.223 119 L530.393 113 L529.836 111 L529 109.914 L527 109.322 L521 109.346 L519.091 110 L518.319 111 L517.789 113 L517.771 118 L518 119.001 L519 119.71 L528 119.814 L529 119.746 Z M611.575 119 L611.859 113 L611.389 111 L610.63 110 L609 109.366 L603 109.268 L601 109.693 L600 110.601 L599.429 112 L599.294 114 L599.328 118 L600 119.574 L601 119.851 L610 119.804 L611 119.584 Z M651.168 138 L652.064 137 L652.604 135 L652.407 112 L651.059 110 L650 109.466 L643 109.316 L641 109.716 L639.744 111 L639.366 113 L639.333 135 L639.748 137 L641 138.225 L643 138.706 L649 138.665 Z M776.641 122 L777.147 120 L777.163 113 L776.491 111 L775 110.549 L773 110.538 L769 110.762 L768 111.321 L766.89 113 L766.774 119 L767 120.499 L768 121.944 L772 122.673 L776 122.346 Z M729.476 138 L731.628 137 L733.797 134 L734.349 130 L734 128.301 L732 127.75 L727 127.532 L723.454 128 L722.007 130 L721.808 131 L721.914 135 L722.656 137 L723.867 138 L725 138.286 Z M400 234.025 L369 233.875 L365.761 233 L364 231.695 L362.615 230 L361.756 228 L361.403 224 L361.397 181 L361.451 178 L362 176.608 L364 176.232 L369 176.318 L370.251 177 L370.52 224 L371 225.366 L372 225.791 L374 225.901 L379 225.876 L380 225.593 L380.549 225 L380.774 224 L380.776 183 L381.112 177 L382 176.388 L383 176.247 L388 176.217 L389.531 177 L389.888 179 L389.854 224 L390.137 225 L391 225.701 L397 225.932 L399 225.759 L400.002 225 L400.208 224 L400.266 178 L400.523 177 L402 176.323 L407 176.229 L409 176.856 L409.34 180 L409.236 227 L408.102 230 L406.417 232 L404 233.392 Z M450 234.008 L447 233.916 L445 233.451 L444 233.09 L442 231.479 L439.952 228 L435.467 217 L435 216.413 L434 216.08 L431 216.258 L430 217.585 L429.648 233 L429 233.735 L428 233.932 L424 234.035 L422 233.822 L421 233.011 L420.835 192 L421 190.945 L422 190.191 L428 190.043 L429 190.315 L429.64 191 L429.893 206 L430.122 207 L431 207.783 L432 207.972 L434 207.912 L435.448 207 L440 195.971 L440.967 194 L442.577 192 L445 190.582 L447 190.066 L451 190.034 L452 190.285 L452.651 191 L452.891 193 L452.627 197 L452 197.807 L449 198.115 L447.554 199 L443.588 209 L442.902 212 L443.674 215 L447.541 225 L449 225.862 L452 226.161 L452.695 227 L452.985 230 L452.696 233 L452 233.759 Z M481 234.269 L472 234.395 L468 233.251 L465 231.398 L463 229.339 L461.558 227 L460.501 224 L459.954 220 L459.98 204 L460.796 199 L462 196.292 L464.647 193 L468 190.807 L471 189.737 L475 189.345 L479 189.489 L481 189.734 L484 190.802 L486.182 192 L488.444 194 L490 196.148 L491.293 199 L491.94 203 L492.06 208 L492.014 220 L491.318 225 L490 227.969 L487.578 231 L484.58 233 Z M532 234.017 L526 233.91 L524.802 233 L524.552 200 L524 198.464 L522 198.008 L516 198.195 L514.305 199 L513.578 200 L513.26 202 L513.243 226 L512.011 230 L511 231.396 L509 232.97 L506 233.903 L501 234.035 L500 233.864 L498.886 233 L498.71 229 L499 226.781 L500 225.996 L503 225.633 L503.661 225 L503.921 224 L503.9 205 L504.77 199 L507 194.881 L509 192.94 L511 191.672 L515 190.412 L519 189.979 L531.515 190 L533 190.367 L533.503 191 L533.749 232 L533 233.734 Z M578 234.058 L574 234.049 L571 233.255 L567 229.724 L563.303 233 L561 234.085 L559 234.441 L553 234.326 L549.528 233 L546 229.928 L544 225.994 L543.479 221 L544.024 217 L546.209 213 L549.93 210 L553 208.932 L556 208.479 L564 208.357 L565.163 208 L565.663 207 L565.756 200 L565 198.393 L563 197.43 L557 197.335 L555.054 198 L553.848 200 L553.615 203 L553 204.259 L547 204.502 L545.05 204 L544.796 202 L546 197.378 L548 194.161 L550.342 192 L553 190.501 L556 189.612 L560 189.272 L564 189.654 L567 190.525 L569.824 192 L573 195.539 L574.15 198 L575.107 203 L575.186 224 L576 225.556 L579 226.306 L579.548 228 L579.384 233 L579 233.606 Z M481.451 226 L482.405 225 L482.857 223 L482.873 202 L482.402 199 L481.537 198 L480 197.381 L473 197.322 L471 197.699 L469.669 199 L469.26 201 L469.245 222 L469.623 225 L471 226.352 L473 226.763 L479 226.737 Z M561.415 226 L563.145 225 L565.322 222 L565.829 218 L565.497 216 L565 215.545 L563 215.263 L556 215.344 L554 215.872 L553.117 217 L552.617 219 L552.613 223 L553.165 225 L554.064 226 L556 226.681 L559 226.634 Z"/>
+  </g>
+</svg></div><div class="author"><div class="lang-switch" id="language-switch" role="group" aria-label="Язык / Language"><button type="button" data-lang="ru" lang="ru" aria-label="Русский" aria-pressed="true">RU</button><button type="button" data-lang="en" lang="en" aria-label="English" aria-pressed="false">EN</button></div><div class="author-name"><span class="author-label">АВТОР</span><span id="author-full-name">Мещеряков Александр Ахатович</span></div><div class="author-contacts"><a href="mailto:mescherjakovaa@tyuiu.ru">mescherjakovaa@tyuiu.ru</a><a href="mailto:meshcheryakov.a.a@outlook.com">meshcheryakov.a.a@outlook.com</a></div></div></div>
+<div class="hero">
+  <div>
+    <div class="eyebrow"><a href="../index.html#mechanics">← Механика</a> · Лабораторная работа</div>
+    <h1>Изучение прецессии гироскопа</h1>
+  </div>
+  <div class="stats"><strong>07</strong></div>
+</div>
+</div></div></div></div>
+<main>
+<header class="lab-controls"><div class="tools"><span>Темп времени</span><div class="segments" aria-label="Темп модельного времени"><button data-rate="1" aria-pressed="true">1×</button><button data-rate="2" aria-pressed="false">2×</button><button data-rate="10" aria-pressed="false">10×</button></div><button class="reset" id="reset">Сброс установки</button></div></header>
 <!-- Shared SVG material library. No raster assets. -->
 <svg width="0" height="0" style="position:absolute;overflow:hidden" aria-hidden="true"><defs>
 <linearGradient id="steel" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#6c7d80"/><stop offset=".13" stop-color="#dce4e3"/><stop offset=".34" stop-color="#a9b8ba"/><stop offset=".55" stop-color="#f4f7f5"/><stop offset=".78" stop-color="#88989c"/><stop offset="1" stop-color="#54666b"/></linearGradient>
@@ -102,4 +192,155 @@ for(const b of document.querySelectorAll('[data-rate]'))b.addEventListener('clic
 $('reset').addEventListener('click',()=>{s=fresh();drag=null;message='';updateRates();render();});
 // 7. Initialization and stable fixed-size substeps; pause model when tab is not visible.
 let prev=null;document.addEventListener('visibilitychange',()=>{prev=null;});function frame(now){if(prev!==null&&!document.hidden){let dt=Math.min(.10,(now-prev)/1000)*s.rate;while(dt>1e-9){const h=Math.min(.02,dt);step(h);dt-=h;}render();}prev=now;requestAnimationFrame(frame);}render();requestAnimationFrame(frame);
-</script></body></html>
+</script>
+<script>
+const labLocale = (() => {
+  const labels = {
+  "г": "g",
+  "мм": "mm",
+  "В": "V",
+  "с": "s",
+  "СТОП": "STOP",
+  "Пуск или остановка секундомера": "Start or stop the stopwatch",
+  "Обнулить секундомер": "Reset stopwatch",
+  "СБРОС": "RESET",
+  "Секундомер": "Stopwatch",
+  "Пуск": "Start",
+  "СЕКУНДОМЕР": "STOPWATCH",
+  "АВТО": "AUTO",
+  "ГИРОСКОП": "GYROSCOPE",
+  "Гц": "Hz",
+  "Вид сверху": "Top view",
+  "Неподвижный лимб · градусы": "Fixed dial · degrees",
+  "Гироскоп сверху с вращающейся штангой и лимбом": "Gyroscope from above with rotating bar and dial",
+  "Положение противовеса, мм": "Counterweight position, mm",
+  "ГОРИЗОНТАЛЬНАЯ ПЛОСКОСТЬ": "HORIZONTAL PLANE",
+  "деление": "division",
+  "указатель лимба": "dial pointer",
+  "Красный указатель вращается вместе с вилкой относительно неподвижной шкалы": "The red pointer rotates with the fork against the fixed scale",
+  "Вид сбоку": "Side view",
+  "Отсчёт": "Reading",
+  "Боковой вид гироскопа, подвижный противовес и треножник": "Gyroscope side view, movable counterweight and tripod",
+  "горизонталь": "horizontal",
+  "Электромотор": "Motor",
+  "Противовес": "Counterweight",
+  "шкала штанги, мм": "bar scale, mm",
+  "вилка": "fork",
+  "лимб": "dial",
+  "ось подвеса": "pivot",
+  "Перетаскивайте противовес по штанге при выключенном моторе": "Slide the counterweight along the bar with the motor off",
+  "Приборы": "Instruments",
+  "Питание и измерение времени": "Power and timing",
+  "Выключатель электромотора и секундомер": "Motor switch and stopwatch",
+  "ПИТАНИЕ МОТОРА": "MOTOR POWER",
+  "СЕТЬ": "POWER",
+  "Питание электромотора": "Motor power",
+  "мин : с": "min : s",
+  "ПУСК": "START",
+  "Мотор выключен": "Motor off",
+  "Секундомер отсчитывает модельное время; шкала штанги": "Timer shows simulation time. Bar scale",
+  "Мотор включён · рабочий режим": "Motor on · steady speed",
+  "Мотор включён · разгон": "Motor on · accelerating",
+  "Мотор выключен · выбег": "Motor off · coasting",
+  "Для перемещения противовеса выключите питание": "Switch off power to move the counterweight",
+  "Сначала выключите питание мотора": "Switch off motor power first",
+  "Сброс установки": "Reset apparatus",
+  "м": "m",
+  "Г": "G",
+  "дел": "div",
+  "выкл": "off",
+  "ПИТАНИЕ": "POWER",
+  "М": "M",
+  "э": "ref",
+  "модельного времени": "simulation time",
+  "Положение": "Position",
+  "и": "and",
+  "мин": "min",
+  "при": "at",
+  "л": "L",
+  "Сброс": "Reset",
+  "подвижны": "movable",
+  "Темп времени": "Time scale",
+  "Темп модельного времени": "Simulation speed",
+  "Темп": "Speed",
+  "Высшая Инженерная Школа": "Higher Engineering School",
+  "АВТОР": "AUTHOR",
+  "Мещеряков Александр Ахатович": "Alexander Meshcheryakov",
+  "Лабораторная работа": "Laboratory experiment",
+  "Язык / Language": "Language",
+  "Механика": "Mechanics",
+  "Изучение прецессии гироскопа": "Study of Gyroscopic Precession"
+};
+  const buttons = document.querySelectorAll('#lab-shell [data-lang]');
+  const back = document.querySelector('#lab-shell a[href^="../"]');
+  const originals = new WeakMap();
+  const attributes = ['aria-label', 'aria-valuetext', 'placeholder', 'title', 'alt'];
+  const russian = /[А-Яа-яЁё]/;
+  const terms = Object.keys(labels)
+    .sort((a,b) => b.length - a.length)
+    .map(term => term.replace(/[.*+?^${}()|[\]\\]/g, '\\$&'));
+  const phrase = new RegExp('(?<![А-Яа-яЁё])(?:' + terms.join('|') + ')(?![А-Яа-яЁё])', 'g');
+  let language;
+  function translate(value) {
+    if (language !== 'en' || !russian.test(value)) return value;
+    return value.replace(phrase, part => labels[part] ?? part)
+      .replaceAll('«','“').replaceAll('»','”');
+  }
+  // Keep the source text for live language changes. Never replace instrument elements.
+  function update(node, key) {
+    const value = key ? node.getAttribute(key) : node.data;
+    const cache = originals.get(node);
+    const previous = cache?.get(key);
+    if (!value || (!previous && !russian.test(value))) return;
+    const source = previous && previous.output === value ? previous.source : value;
+    const output = translate(source);
+    if (!cache) originals.set(node, new Map());
+    originals.get(node).set(key, {source, output});
+    if (output === value) return;
+    if (key) node.setAttribute(key, output);
+    else node.data = output;
+  }
+  function visit(node) {
+    if (node.nodeType === 3) return update(node, '');
+    if (node.nodeType !== 1 || node.matches('script,style,[data-lang]')) return;
+    for (const key of attributes) if (node.hasAttribute(key)) update(node, key);
+    for (const child of node.childNodes) visit(child);
+  }
+  // The simulator updates SVG labels, messages and tooltips during measurements.
+  const observer = new MutationObserver(changes => {
+    for (const change of changes) {
+      if (change.type === 'attributes') update(change.target, change.attributeName);
+      else if (change.type === 'characterData') update(change.target, '');
+      else for (const child of change.addedNodes) visit(child);
+    }
+  });
+  function select(lang, remember) {
+    language = lang === 'en' ? 'en' : 'ru';
+    document.documentElement.lang = language;
+    document.title = language === 'en' ? "Lab 07 — Study of Gyroscopic Precession" : "Лабораторная работа № 07 — Изучение прецессии гироскопа";
+    buttons.forEach(b => b.setAttribute('aria-pressed', b.dataset.lang === language));
+    back.href = '../index.html?lang=' + language + back.hash;
+    observer.disconnect();
+    visit(document.body);
+    if (language === 'en') observer.observe(document.body, {
+      subtree:true, childList:true, characterData:true, attributes:true, attributeFilter:attributes
+    });
+    if (remember) {
+      try { localStorage.setItem('physics-lab-language',language); } catch {}
+      try {
+        const url = new URL(location.href);
+        url.searchParams.set('lang', language);
+        history.replaceState(null, '', url);
+      } catch {}
+    }
+  }
+  buttons.forEach(b => b.addEventListener('click', () => select(b.dataset.lang, true)));
+  let initial = new URLSearchParams(location.search).get('lang');
+  if (!['ru','en'].includes(initial)) {
+    try { initial = localStorage.getItem('physics-lab-language'); } catch {}
+  }
+  select(initial, false);
+  return {translate};
+})();
+</script>
+</body></html>
